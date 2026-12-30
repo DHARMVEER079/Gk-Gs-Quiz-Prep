@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Complete GS — Interactive Test Hub (+2 / -0.5)</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Complete GS — Topic-Wise Test Hub (+2 / -0.5)</title>
   <style>
     :root {
       /* Default: Classic Vibrant */
@@ -31,7 +35,6 @@
     }
 
     html.theme-home {
-      /* Soft Eye-Care (warm paper tone, reduced blue glare) */
       --bg: #f3f0e8;
       --card: #fcfbf7;
       --card-2: #f4f1e8;
@@ -55,7 +58,6 @@
     }
 
     html.theme-ocean {
-      /* Cool Slate / Mint Study Theme */
       --bg: #eef6f7;
       --card: #ffffff;
       --card-2: #f0f9fa;
@@ -79,7 +81,6 @@
     }
 
     html.theme-sun {
-      /* Bright Sun / Outdoor High-Contrast */
       --bg: #ffffff;
       --card: #ffffff;
       --card-2: #f1f5f9;
@@ -103,7 +104,6 @@
     }
 
     html.theme-dark {
-      /* Night / Low-Glare Dark Comfort */
       --bg: #0c121e;
       --card: #131c2e;
       --card-2: #1b273d;
@@ -127,6 +127,7 @@
     }
 
     * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -137,132 +138,78 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 14px 36px;
-    }
+    .container { max-width: 1180px; width: 100%; margin: 0 auto; padding: 12px 14px 36px; }
 
-    /* Header */
     .topbar {
       background: var(--topbar-bg);
       color: #ffffff;
       border-radius: 16px;
       padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       box-shadow: 0 6px 18px rgba(30, 41, 59, 0.18);
       margin-bottom: 16px;
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 38px; height: 38px; border-radius: 11px;
+      width: 40px; height: 40px; border-radius: 11px;
       background: rgba(255,255,255,0.2);
-      display: grid; place-items: center; font-weight: 800; font-size: 1.05em; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.92em; flex-shrink: 0;
     }
-    .brand h1 { margin: 0; font-size: 1.18em; font-weight: 800; letter-spacing: -0.01em; }
-    .brand p { margin: 1px 0 0; font-size: 0.78em; opacity: 0.9; }
+    .brand h1 { margin: 0; font-size: 1.15em; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { margin: 1px 0 0; font-size: 0.78em; opacity: 0.92; }
 
-    .topbar-controls {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-    }
+    .topbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 100%; }
     .top-btn {
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.28);
-      color: #fff;
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 0.78em;
-      font-weight: 600;
-      cursor: pointer;
+      color: #fff; border-radius: 9px; padding: 6px 10px;
+      font-size: 0.78em; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px;
-      transition: background 0.15s;
     }
     .top-btn:hover { background: rgba(255,255,255,0.28); }
     .top-select {
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.28);
-      color: #fff;
-      border-radius: 9px;
-      padding: 6px 8px;
-      font-size: 0.78em;
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
+      color: #fff; border-radius: 9px; padding: 6px 8px;
+      font-size: 0.78em; font-weight: 600; cursor: pointer; outline: none; max-width: 100%;
     }
-    .top-select option {
-      background: #1e293b;
-      color: #ffffff;
-    }
+    .top-select option { background: #1e293b; color: #ffffff; }
     .zoom-group {
-      display: inline-flex; align-items: center;
-      background: rgba(0,0,0,0.2);
-      border-radius: 9px; padding: 2px;
-      gap: 2px;
+      display: inline-flex; align-items: center; background: rgba(0,0,0,0.2);
+      border-radius: 9px; padding: 2px; gap: 2px;
     }
     .zoom-group button {
-      background: transparent; border: none; color: #fff;
-      padding: 4px 8px; border-radius: 7px; cursor: pointer;
-      font-size: 0.78em; font-weight: 700;
+      background: transparent; border: none; color: #fff; padding: 4px 8px;
+      border-radius: 7px; cursor: pointer; font-size: 0.78em; font-weight: 700;
     }
     .zoom-group button:hover { background: rgba(255,255,255,0.2); }
     .zoom-label { font-size: 0.74em; padding: 0 4px; font-variant-numeric: tabular-nums; opacity: 0.95; }
 
-    /* Cards & Layout */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      padding: 16px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; box-shadow: var(--shadow); padding: 16px; min-width: 0; max-width: 100%;
     }
 
     .btn {
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.86em;
-      font-weight: 600;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      border-radius: 10px; padding: 9px 14px; font-size: 0.86em; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform 0.08s, opacity 0.15s, border-color 0.15s, background 0.15s;
+      transition: transform 0.08s, opacity 0.15s;
     }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn-primary {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: #fff; border-color: transparent;
-    }
-    .btn-success {
-      background: linear-gradient(135deg, #059669, #0d9488);
-      color: #fff; border-color: transparent;
-    }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border-color: transparent; }
+    .btn-success { background: linear-gradient(135deg, #059669, #0d9488); color: #fff; border-color: transparent; }
     .btn-clear {
-      background: linear-gradient(135deg, #f59e0b, #e11d48);
-      color: #fff; border-color: transparent;
+      background: linear-gradient(135deg, #f59e0b, #e11d48); color: #fff; border-color: transparent;
       box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25);
     }
-    .btn-clear:hover:not(:disabled) { opacity: 0.92; }
-    .btn-review {
-      background: var(--review-bg);
-      color: var(--review);
-      border-color: rgba(147, 51, 234, 0.45);
-    }
-    .btn-review.active {
-      background: var(--review);
-      color: #fff; border-color: var(--review);
-    }
+    .btn-review { background: var(--review-bg); color: var(--review); border-color: rgba(147, 51, 234, 0.45); }
+    .btn-review.active { background: var(--review); color: #fff; border-color: var(--review); }
 
     .badge {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 9px; border-radius: 999px;
-      font-size: 0.74em; font-weight: 700;
-      white-space: nowrap;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.74em; font-weight: 700; white-space: nowrap;
     }
     .badge-live { background: var(--success-bg); color: var(--success); border: 1px solid rgba(5,150,105,0.35); }
     .badge-soon { background: var(--card-2); color: var(--muted); border: 1px solid var(--border); }
@@ -270,20 +217,12 @@
     .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(217,119,6,0.35); }
     .badge-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(225,29,72,0.35); }
 
-    /* Home / Tree Explorer */
     .home-hero {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;
     }
     .search-box {
-      width: 100%; max-width: 340px;
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 0.88em;
-      outline: none;
+      width: 100%; max-width: 340px; padding: 9px 13px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--card-2); color: var(--text); font-size: 0.88em; outline: none;
     }
     .search-box:focus { border-color: var(--primary); }
 
@@ -293,140 +232,72 @@
       gap: 14px;
       align-items: start;
     }
-
     .subject-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; min-width: 0;
     }
     .subject-head {
-      padding: 12px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      cursor: pointer; user-select: none;
-      border-bottom: 1px solid var(--border);
-      background: var(--card-2);
+      padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; user-select: none; border-bottom: 1px solid var(--border); background: var(--card-2);
     }
-    .subject-title {
-      display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 0.96em;
-    }
-    .subj-num {
-      padding: 3px 8px; border-radius: 8px; color: #fff; font-size: 0.78em; font-weight: 800;
-    }
+    .subject-title { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 0.96em; min-width: 0; flex: 1 1 170px; }
+    .subject-title span:last-child { overflow-wrap: anywhere; }
+    .subj-num { padding: 3px 8px; border-radius: 8px; color: #fff; font-size: 0.78em; font-weight: 800; flex-shrink: 0; }
     .topic-list {
-      padding: 8px 10px;
-      display: flex; flex-direction: column; gap: 6px;
-      max-height: 330px; overflow-y: auto;
+      padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto;
     }
     .topic-list.collapsed { display: none; }
     .topic-item {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 0.84em;
+      padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font-size: 0.84em;
     }
-    .topic-item.live {
-      border-color: rgba(79, 70, 229, 0.45);
-      background: rgba(79, 70, 229, 0.06);
-      cursor: pointer;
-    }
+    .topic-item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .topic-item .badge { flex-shrink: 0; }
+    .topic-item.live { border-color: rgba(79, 70, 229, 0.45); background: rgba(79, 70, 229, 0.06); cursor: pointer; }
     .topic-item.live:hover { border-color: var(--primary); }
 
-    /* Setup Panel */
-    .setup-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-      margin: 14px 0;
-    }
-    .setup-box {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--card-2);
-    }
-    .setup-box label.title {
-      display: block; font-weight: 700; font-size: 0.84em; margin-bottom: 8px; color: var(--primary);
-    }
+    .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; margin: 14px 0; }
+    .setup-box { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; background: var(--card-2); min-width: 0; }
+    .setup-box label.title { display: block; font-weight: 700; font-size: 0.84em; margin-bottom: 8px; color: var(--primary); }
     .choice-stack { display: flex; flex-direction: column; gap: 6px; }
     .choice-pill {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px; border-radius: 9px;
-      border: 1.5px solid var(--border); background: var(--card);
+      padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--card);
       cursor: pointer; font-size: 0.82em; font-weight: 600; text-align: left; color: var(--text);
     }
-    .choice-pill.selected {
-      border-color: var(--primary);
-      background: rgba(79, 70, 229, 0.12);
-      color: var(--primary);
-    }
+    .choice-pill.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); color: var(--primary); }
 
-    /* Test Arena */
-    .test-header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 12px;
-    }
-    .status-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .stat-mini {
-      background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
-    }
+    .test-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .status-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-mini { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; min-width: 0; }
     .stat-mini .lbl { font-size: 0.72em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
     .stat-mini .val { font-size: 1.15em; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
 
-    .arena-grid {
-      display: grid;
-      grid-template-columns: 1fr 310px;
-      gap: 14px;
-      align-items: start;
-    }
+    .arena-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 14px; align-items: start; }
     @media (max-width: 900px) {
-      .arena-grid { grid-template-columns: 1fr; }
+      .arena-grid { grid-template-columns: minmax(0, 1fr); }
+      #palettePanel { order: -1; }
     }
 
     .q-meta {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
       padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
     }
-    .q-text {
-      font-size: 1.04em; font-weight: 700; margin: 0 0 14px; line-height: 1.55;
-      overflow-wrap: anywhere;
-    }
+    .q-text { font-size: 1.04em; font-weight: 700; margin: 0 0 14px; line-height: 1.55; overflow-wrap: anywhere; }
     .options-col { display: flex; flex-direction: column; gap: 10px; }
     .opt-btn {
-      width: 100%; text-align: left;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      display: flex; align-items: flex-start; gap: 11px;
-      cursor: pointer; font-size: 0.92em; line-height: 1.45;
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--card-2); color: var(--text);
+      display: flex; align-items: flex-start; gap: 11px; cursor: pointer; font-size: 0.92em; line-height: 1.45;
       overflow-wrap: anywhere;
-      transition: border-color 0.12s, background 0.12s;
     }
     .opt-btn:hover { border-color: var(--primary); }
-    .opt-btn.selected {
-      border-color: var(--primary);
-      background: rgba(79, 70, 229, 0.14);
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.14);
-    }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.14); }
     .opt-letter {
-      width: 26px; height: 26px; border-radius: 8px;
-      border: 1.5px solid var(--border); background: var(--card);
+      width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--card);
       display: grid; place-items: center; font-weight: 800; font-size: 0.82em; flex-shrink: 0;
     }
-    .opt-btn.selected .opt-letter {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-    }
+    .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .action-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
@@ -434,70 +305,42 @@
     }
     .action-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    /* Palette */
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin: 10px 0 14px;
-    }
-    @media (max-width: 520px) {
-      .palette-grid { grid-template-columns: repeat(5, 1fr); }
-    }
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; margin: 10px 0 14px; max-height: 360px; overflow-y: auto; }
     .pal-btn {
-      height: 34px; border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: var(--card-2); color: var(--muted);
-      font-size: 0.78em; font-weight: 700; cursor: pointer;
+      height: 34px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: var(--card-2); color: var(--muted); font-size: 0.78em; font-weight: 700; cursor: pointer;
       font-variant-numeric: tabular-nums;
     }
     .pal-btn.ans { background: var(--primary); color: #fff; border-color: var(--primary); }
     .pal-btn.rev { background: var(--review); color: #fff; border-color: var(--review); }
     .pal-btn.ans-rev {
-      background: linear-gradient(135deg, var(--primary) 50%, var(--review) 50%);
-      color: #fff; border-color: var(--review);
+      background: linear-gradient(135deg, var(--primary) 50%, var(--review) 50%); color: #fff; border-color: var(--review);
     }
     .pal-btn.cur { outline: 2.5px solid #ec4899; outline-offset: 1px; }
 
-    .legend {
-      display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.73em; color: var(--muted);
-    }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.73em; color: var(--muted); }
     .legend span { display: inline-flex; align-items: center; gap: 5px; }
     .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 
-    /* Results */
-    .dual-scores {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .score-hero-card {
-      border-radius: 15px;
-      padding: 16px;
-      border: 2px solid;
-    }
-    .score-total {
-      background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(124,58,237,0.08));
-      border-color: rgba(79,70,229,0.45);
-    }
-    .score-attempted {
-      background: linear-gradient(135deg, rgba(5,150,105,0.12), rgba(13,148,136,0.08));
-      border-color: rgba(5,150,105,0.45);
-    }
+    .dual-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-bottom: 14px; }
+    .score-hero-card { border-radius: 15px; padding: 16px; border: 2px solid; }
+    .score-total { background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(124,58,237,0.08)); border-color: rgba(79,70,229,0.45); }
+    .score-attempted { background: linear-gradient(135deg, rgba(5,150,105,0.12), rgba(13,148,136,0.08)); border-color: rgba(5,150,105,0.45); }
     .score-big { font-size: 1.95em; font-weight: 900; font-variant-numeric: tabular-nums; margin: 4px 0; }
 
-    .review-card {
-      border-radius: 14px;
-      padding: 14px;
-      border: 1.5px solid var(--border);
-      background: var(--card);
-      margin-bottom: 12px;
-    }
+    .diag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; margin-top: 14px; }
+    .diag-box { border-radius: 13px; padding: 13px 14px; border: 1.5px solid var(--border); background: var(--card-2); font-size: 0.85em; }
+
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 12px; border: 1px solid var(--border); border-radius: 12px; }
+    .sub-table { width: 100%; border-collapse: collapse; font-size: 0.83em; min-width: 520px; }
+    .sub-table th, .sub-table td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sub-table th { background: var(--card-2); font-size: 0.85em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .sub-table tr:last-child td { border-bottom: none; }
+
+    .review-card { border-radius: 14px; padding: 14px; border: 1.5px solid var(--border); background: var(--card); margin-bottom: 12px; }
     .review-card.is-correct { border-color: rgba(5,150,105,0.45); }
     .review-card.is-wrong { border-color: rgba(225,29,72,0.45); }
     .review-card.is-skip { border-color: rgba(217,119,6,0.45); }
-
     .rev-opt {
       padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--card-2); font-size: 0.86em; margin-top: 6px;
@@ -505,87 +348,55 @@
     }
     .rev-opt.right { background: var(--success-bg); border-color: var(--success); font-weight: 600; }
     .rev-opt.wrong { background: var(--danger-bg); border-color: var(--danger); }
+    .exp-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--info-bg); border: 1px solid rgba(2,132,199,0.28); font-size: 0.84em; }
 
-    .exp-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--info-bg);
-      border: 1px solid rgba(2,132,199,0.28);
-      font-size: 0.84em;
-    }
-
-    .diag-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .diag-box {
-      border-radius: 13px;
-      padding: 13px 14px;
-      border: 1.5px solid var(--border);
-      background: var(--card-2);
-      font-size: 0.85em;
-    }
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin-top: 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    .sub-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.83em;
-      min-width: 520px;
-    }
-    .sub-table th, .sub-table td {
-      padding: 9px 11px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    .sub-table th {
-      background: var(--card-2);
-      font-size: 0.85em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .sub-table tr:last-child td { border-bottom: none; }
     .mobile-only-btn { display: none; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin-top: 10px; }
+    .guide-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; background: var(--card-2); font-size: 0.84em; }
+    .guide-item h4 { margin: 0 0 5px; font-size: 0.96em; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+    .guide-item p { margin: 0; color: var(--muted); line-height: 1.45; }
+    .custom-range-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); font-size: 0.82em; }
+    .custom-range-box input[type="number"] {
+      width: 68px; padding: 5px 7px; border-radius: 7px; border: 1.5px solid var(--border);
+      background: var(--card-2); color: var(--text); font-weight: 700; font-size: 0.95em; text-align: center;
+    }
+    .guide-modal {
+      position: fixed; inset: 0; z-index: 999; background: rgba(15, 23, 42, 0.62);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .guide-modal-card {
+      max-width: 920px; width: 100%; max-height: 88vh; overflow-y: auto;
+      background: var(--card); color: var(--text); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow);
+    }
     @media (max-width: 900px) {
       .mobile-only-btn { display: inline-flex; }
       #palettePanel.mobile-collapsed { display: none; }
     }
+    @media (max-width: 680px) {
+      .home-hero > div:last-child { max-width: 100% !important; justify-content: flex-start !important; }
+      .search-box { max-width: 100%; width: 100%; min-width: 0 !important; flex: 1 1 100% !important; }
+    }
     @media (max-width: 480px) {
       .container { padding: 8px 10px 28px; }
       .topbar { padding: 12px; border-radius: 12px; }
+      .topbar-controls { width: 100%; justify-content: space-between; }
       .card { padding: 12px; border-radius: 13px; }
+      .opt-btn { min-height: 44px; padding: 10px 12px; }
       .action-bar { flex-direction: column; align-items: stretch; }
       .action-group { width: 100%; }
-      .action-group .btn { flex: 1; min-height: 40px; }
+      .action-group .btn { flex: 1; min-height: 42px; }
     }
 
     .hidden { display: none !important; }
-    .c-emerald { background: #059669; }
-    .c-amber { background: #d97706; }
-    .c-orange { background: #ea580c; }
-    .c-indigo { background: #4f46e5; }
-    .c-violet { background: #7c3aed; }
-    .c-cyan { background: #0891b2; }
-    .c-sky { background: #0284c7; }
-    .c-teal { background: #0d9488; }
-    .c-green { background: #16a34a; }
-    .c-lime { background: #65a30d; }
-    .c-rose { background: #e11d48; }
+    .c-emerald { background: #059669; } .c-amber { background: #d97706; } .c-orange { background: #ea580c; }
+    .c-indigo { background: #4f46e5; } .c-violet { background: #7c3aed; } .c-cyan { background: #0891b2; }
+    .c-sky { background: #0284c7; } .c-teal { background: #0d9488; } .c-green { background: #16a34a; }
+    .c-lime { background: #65a30d; } .c-rose { background: #e11d48; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
         <button id="topBackBtn" class="top-btn hidden" title="Go Back">← Back</button>
@@ -596,13 +407,15 @@
         </div>
       </div>
       <div class="topbar-controls">
-        <button id="homeBtn" class="top-btn hidden">🏠 All Subjects</button>
+        <button id="homeBtn" class="top-btn hidden">🏠 All Sections</button>
+        <button id="installAppBtn" class="top-btn" title="Install App & Offline Guide">📲 Install App</button>
+        <button id="howToUseBtn" class="top-btn" title="How to Use & Features Guide">❓ Guide</button>
         <div class="zoom-group" title="Adjust screen zoom">
           <button id="zoomOutBtn" aria-label="Zoom Out">A−</button>
           <span id="zoomLabel" class="zoom-label">100%</span>
           <button id="zoomInBtn" aria-label="Zoom In">A+</button>
         </div>
-        <select id="themeSelect" class="top-select" aria-label="Choose Color Theme" title="Choose Color Theme">
+        <select id="themeSelect" class="top-select" aria-label="Choose Color Theme">
           <option value="classic">🎨 Classic Vibrant</option>
           <option value="home">🏠 Soft Eye-Care</option>
           <option value="ocean">🌊 Cool Ocean</option>
@@ -612,7 +425,9 @@
       </div>
     </header>
 
-    <!-- VIEW 1: SUBJECT TREE HOME -->
+    <div id="loadStatusBanner" class="card hidden" style="margin-bottom: 12px; border-color: var(--info); background: var(--info-bg); padding: 10px 14px; font-size: 0.86em; font-weight: 700; color: var(--info);"></div>
+
+    <!-- VIEW 1: LUCENT INDEX TREE -->
     <section id="viewHome">
       <div id="resumeBanner" class="card hidden" style="margin-bottom: 14px; border-color: var(--primary); background: rgba(79,70,229,0.08);">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
@@ -634,7 +449,8 @@
             Click any subject to expand its sub-topics, or select a <strong style="color:var(--success);">Live Test</strong> to start.
           </p>
         </div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; width:100%; max-width:560px; justify-content:flex-end;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; width:100%; max-width:680px; justify-content:flex-end;">
+          <button id="grandMixBtn" class="btn btn-primary" style="padding:7px 12px; font-size:0.78em;">⚡ Grand Mix (All Subjects)</button>
           <div style="display:inline-flex; border:1.5px solid var(--border); border-radius:10px; background:var(--card-2); padding:2px; gap:2px;">
             <button id="filterAllTopics" class="btn" style="padding:6px 10px; font-size:0.78em; border:none;">All Topics</button>
             <button id="filterLiveTopics" class="btn" style="padding:6px 10px; font-size:0.78em; border:none;">Live Topics Only</button>
@@ -644,7 +460,79 @@
       </div>
 
       <div id="treeGrid" class="tree-grid"></div>
+
+      <!-- HOW TO USE & TOP FEATURES GUIDE -->
+      <section class="card" style="margin-top:16px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <div>
+            <h3 style="margin:0; font-size:1.05em;">📖 How to Use &amp; Top Features Guide</h3>
+            <p style="margin:2px 0 0; font-size:0.82em; color:var(--muted);">Built for SSC CGL / CHSL / MTS / RRB NTPC prep — works offline, mobile-friendly, and saves progress locally.</p>
+          </div>
+          <button id="toggleHomeGuideBtn" class="btn" style="padding:6px 12px; font-size:0.78em;">Hide / Show Guide</button>
+        </div>
+        <div id="homeGuideBody" class="guide-grid">
+          <div class="guide-item">
+            <h4>⚡ Grand Mix &amp; Subject Mix</h4>
+            <p>Use <strong>⚡ Grand Mix</strong> at top for all live subjects mixed together, or click <strong>⚡ Mix</strong> on any live subject card (or inside Setup) to test across all its chapters.</p>
+          </div>
+          <div class="guide-item">
+            <h4>🎯 Ranges, Sets &amp; Custom Q#</h4>
+            <p>Pick <strong>15 / 25 / 30 / 40 / 50 / Full</strong>, switch between <strong>🎲 Random Mix</strong> and <strong>📋 Sequential Sets (Set 1, Set 2...)</strong>, or choose <strong>🎯 Custom</strong> for any random mix count or exact <strong>From Q# – To Q#</strong> range.</p>
+          </div>
+          <div class="guide-item">
+            <h4>🔀 Reattempt Auto-Shuffle</h4>
+            <p>When reattempting a quiz (marked with <code>Best %</code>), <strong>both the Question Order AND A/B/C/D Option Order shuffle automatically</strong> on each attempt so you recall concepts, not positions.</p>
+          </div>
+          <div class="guide-item">
+            <h4>⏱ Exam Timers (SSC Pace)</h4>
+            <p><strong>SSC CGL / CHSL Pace</strong> sets <code>36 sec/Q</code> (15 min / 25 Qs). Switch to <strong>Rapid Speed Drill</strong> (<code>24 sec/Q</code>) or <strong>No Timer (∞)</strong> for untimed practice.</p>
+          </div>
+          <div class="guide-item">
+            <h4>🗂️ Live Question Palette (Navigator)</h4>
+            <p>Track and jump to any question anytime via the <strong>Question Palette</strong> (right sidebar on Desktop; tap <strong>📋 Palette</strong> at top on Mobile/Tablet). Colors show status: <strong>Blue = Answered</strong>, <strong>Purple = Marked Review</strong>, <strong>Split Blue/Purple = Answered &amp; Marked</strong>, <strong>Gray = Unvisited</strong>, <strong>Pink Ring = Current</strong>.</p>
+          </div>
+          <div class="guide-item">
+            <h4>📝 Clear &amp; Mark Review Controls</h4>
+            <p>Use <strong>✕ Clear Selection</strong> to remove a risky answer and avoid <code>-0.5</code> penalty, and <strong>⚑ Mark Review</strong> to flag doubtful questions so Results can measure your guessing accuracy.</p>
+          </div>
+          <div class="guide-item">
+            <h4>📊 Dual Scoring (+2.0 / -0.5)</h4>
+            <p>Answers stay hidden until Submit. View both <strong>Total Score (Overall Basis)</strong> and <strong>Attempted-Only Score (Excluding Skipped)</strong> side-by-side.</p>
+          </div>
+          <div class="guide-item">
+            <h4>🩺 4 Reality-Check Diagnostics</h4>
+            <p>Check <strong>Negative Penalty Drag</strong>, <strong>Direct vs. Marked-for-Review Accuracy</strong>, <strong>Speed vs. 36s/Q Verdict</strong>, and a <strong>Sub-topic Breakdown Table</strong> highlighting weak sub-topics.</p>
+          </div>
+          <div class="guide-item">
+            <h4>🔎 Filterable Review &amp; Resume</h4>
+            <p>After Submit, filter solutions by <strong>All / Wrong / Skipped / Correct</strong>. Mid-test progress auto-saves in <code>localStorage</code> with a <strong>Resume Test</strong> banner if you refresh or go back.</p>
+          </div>
+          <div class="guide-item">
+            <h4>👁 5 Themes, Back Nav &amp; Zoom</h4>
+            <p>Switch among <strong>Classic, Soft Eye-Care, Cool Ocean, Bright Sun</strong>, or <strong>Night Dark</strong>, zoom <code>80%–140%</code> (<strong>A− / A+</strong>), search any topic, and press Browser/Mobile <strong>Back</strong> to step back cleanly inside the app.</p>
+          </div>
+          <div class="guide-item">
+            <h4>📲 Install App (Mobile, Tablet &amp; Desktop)</h4>
+            <p><strong>Android (Chrome/Edge):</strong> Tap <strong>📲 Install App</strong> above (or browser <code>⋮</code> &rarr; <em>Install app</em>). <strong>iPhone / iPad (Safari):</strong> Tap Share <code>⬆</code> &rarr; <em>Add to Home Screen</em>. <strong>Laptop / Desktop:</strong> Click <strong>📲 Install App</strong> or the <code>⊕</code> install icon in the address bar.</p>
+          </div>
+          <div class="guide-item">
+            <h4>📶 Use 100% Offline Mode Anywhere</h4>
+            <p>Visit the link once with internet—all <strong>live chapters</strong> cache automatically in the background so you can practice with <strong>zero internet</strong> on flights, trains, or mobile offline. Or open downloaded <code>index.html</code> locally anytime.</p>
+          </div>
+        </div>
+      </section>
     </section>
+
+    <!-- GLOBAL GUIDE MODAL (accessible from Setup / Test / Results) -->
+    <div id="guideModal" class="guide-modal hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+      <div class="guide-modal-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+          <h3 id="guideModalTitle" style="margin:0; font-size:1.1em;">📖 How to Use Complete GS — Topic-Wise Test Hub</h3>
+          <button id="closeGuideModalBtn" class="btn" style="padding:6px 12px; font-size:0.82em;">✕ Close</button>
+        </div>
+        <div id="guideModalGrid" class="guide-grid"></div>
+      </div>
+    </div>
 
     <!-- VIEW 2: TEST SETUP -->
     <section id="viewSetup" class="card hidden">
@@ -656,18 +544,26 @@
             <h2 id="setupTitle" style="margin:4px 0 0; font-size:1.22em;"></h2>
           </div>
         </div>
-        <div id="setupHistoryPill"></div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <button id="switchToSubjMixBtn" class="btn btn-primary hidden" style="padding:6px 11px; font-size:0.78em;"></button>
+          <div id="setupHistoryPill"></div>
+        </div>
       </div>
 
       <div id="shuffleNotice" class="hidden" style="margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--warn-bg); border:1px solid rgba(217,119,6,0.35); font-size:0.84em;">
-        <strong>Reattempt Mode Active:</strong> Because you have already solved this topic, answer options (A/B/C/D) will be <strong>shuffled automatically</strong> so you test true recall!
+        <strong>Reattempt Mode Active:</strong> Because you have already solved this quiz, <strong>both Question Order AND Answer Options (A/B/C/D)</strong> will shuffle automatically on each reattempt to test true recall!
       </div>
 
       <div class="setup-grid">
         <div class="setup-box">
-          <label class="title">1. Select Sub-topic / Question Count</label>
+          <label class="title">1. Sub-topic, Mix &amp; Question Range</label>
           <select id="setupSubtopic" style="width:100%; padding:8px 10px; border-radius:8px; border:1.5px solid var(--border); background:var(--card); color:var(--text); font-size:0.85em; margin-bottom:8px;"></select>
-          <div class="choice-stack" id="countChoices"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;" id="countChoices"></div>
+          <div id="rangeSliceBox" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;" id="pickModeChoices"></div>
+            <select id="setupSlice" class="hidden" style="width:100%; padding:7px 9px; border-radius:8px; border:1.5px solid var(--border); background:var(--card); color:var(--text); font-size:0.82em;"></select>
+            <div id="customRangePanel" class="custom-range-box hidden"></div>
+          </div>
         </div>
 
         <div class="setup-box">
@@ -676,7 +572,7 @@
         </div>
 
         <div class="setup-box">
-          <label class="title">3. Option Order</label>
+          <label class="title">3. Question &amp; Option Order</label>
           <div class="choice-stack" id="shuffleChoices"></div>
         </div>
       </div>
@@ -709,30 +605,17 @@
       </div>
 
       <div class="status-strip">
-        <div class="stat-mini">
-          <div class="lbl">Timer</div>
-          <div id="testTimerVal" class="val" style="color:var(--primary);">00:00</div>
-        </div>
-        <div class="stat-mini">
-          <div class="lbl">Answered</div>
-          <div id="testAnsVal" class="val" style="color:var(--success);">0</div>
-        </div>
-        <div class="stat-mini">
-          <div class="lbl">Marked Review</div>
-          <div id="testRevVal" class="val" style="color:var(--review);">0</div>
-        </div>
-        <div class="stat-mini">
-          <div class="lbl">Remaining</div>
-          <div id="testLeftVal" class="val" style="color:var(--warn);">0</div>
-        </div>
+        <div class="stat-mini"><div class="lbl">Timer</div><div id="testTimerVal" class="val" style="color:var(--primary);">00:00</div></div>
+        <div class="stat-mini"><div class="lbl">Answered</div><div id="testAnsVal" class="val" style="color:var(--success);">0</div></div>
+        <div class="stat-mini"><div class="lbl">Marked Review</div><div id="testRevVal" class="val" style="color:var(--review);">0</div></div>
+        <div class="stat-mini"><div class="lbl">Remaining</div><div id="testLeftVal" class="val" style="color:var(--warn);">0</div></div>
       </div>
 
       <div class="arena-grid">
-        <!-- Question Area -->
         <main class="card">
           <div class="q-meta">
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-              <span id="qBadge" class="badge" style="background:var(--primary); color:#fff;">Q1 / 80</span>
+              <span id="qBadge" class="badge" style="background:var(--primary); color:#fff;">Q1</span>
               <span id="qSubtopicBadge" class="badge badge-info"></span>
             </div>
             <span id="qStateBadge" class="badge badge-soon">Not Answered</span>
@@ -753,7 +636,6 @@
           </div>
         </main>
 
-        <!-- Palette Sidebar -->
         <aside id="palettePanel" class="card mobile-collapsed">
           <div style="font-weight:800; font-size:0.92em; margin-bottom:8px;">Question Navigator</div>
           <div class="legend">
@@ -767,7 +649,7 @@
       </div>
     </section>
 
-    <!-- VIEW 4: FINAL RESULTS & EXPLANATIONS -->
+    <!-- VIEW 4: RESULTS & DIAGNOSTICS -->
     <section id="viewResults" class="hidden">
       <div class="card" style="margin-bottom:14px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
@@ -784,11 +666,10 @@
           </div>
         </div>
 
-        <!-- Two Score Systems Side-by-Side -->
         <div class="dual-scores">
           <div class="score-hero-card score-total">
             <div class="badge badge-info">1. Total Score (Overall Basis)</div>
-            <div id="resTotalScore" class="score-big" style="color:var(--primary);">0.0 / 160</div>
+            <div id="resTotalScore" class="score-big" style="color:var(--primary);">0.0 / 0</div>
             <div id="resTotalSub" style="font-size:0.84em; color:var(--muted);"></div>
           </div>
           <div class="score-hero-card score-attempted">
@@ -799,46 +680,24 @@
         </div>
 
         <div class="status-strip" style="margin-bottom:0;">
-          <div class="stat-mini">
-            <div class="lbl">Correct (+2)</div>
-            <div id="resCorrect" class="val" style="color:var(--success);">0</div>
-          </div>
-          <div class="stat-mini">
-            <div class="lbl">Wrong (-0.5)</div>
-            <div id="resWrong" class="val" style="color:var(--danger);">0</div>
-          </div>
-          <div class="stat-mini">
-            <div class="lbl">Skipped (0)</div>
-            <div id="resSkipped" class="val" style="color:var(--warn);">0</div>
-          </div>
-          <div class="stat-mini">
-            <div class="lbl">Time &amp; Pace</div>
-            <div id="resTime" class="val" style="color:var(--primary);">00:00</div>
-          </div>
+          <div class="stat-mini"><div class="lbl">Correct (+2)</div><div id="resCorrect" class="val" style="color:var(--success);">0</div></div>
+          <div class="stat-mini"><div class="lbl">Wrong (-0.5)</div><div id="resWrong" class="val" style="color:var(--danger);">0</div></div>
+          <div class="stat-mini"><div class="lbl">Skipped (0)</div><div id="resSkipped" class="val" style="color:var(--warn);">0</div></div>
+          <div class="stat-mini"><div class="lbl">Time &amp; Pace</div><div id="resTime" class="val" style="color:var(--primary);">00:00</div></div>
         </div>
 
-        <!-- Exam Reality-Check Diagnostics -->
         <div class="diag-grid">
           <div class="diag-box" id="diagPenaltyBox"></div>
           <div class="diag-box" id="diagReviewBox"></div>
           <div class="diag-box" id="diagSpeedBox"></div>
         </div>
 
-        <!-- Sub-topic Breakdown Table -->
         <div style="margin-top:16px;">
           <div style="font-weight:800; font-size:0.95em;">Sub-topic Breakdown (Where Did Revision Hold Up or Fail?)</div>
           <div class="table-wrap">
             <table class="sub-table">
               <thead>
-                <tr>
-                  <th>Sub-topic</th>
-                  <th>Qs</th>
-                  <th>Right</th>
-                  <th>Wrong</th>
-                  <th>Skip</th>
-                  <th>Score</th>
-                  <th>Status</th>
-                </tr>
+                <tr><th>Sub-topic</th><th>Qs</th><th>Right</th><th>Wrong</th><th>Skip</th><th>Score</th><th>Status</th></tr>
               </thead>
               <tbody id="subtopicTableBody"></tbody>
             </table>
@@ -846,7 +705,6 @@
         </div>
       </div>
 
-      <!-- Detailed Answer Key & Explanations -->
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:12px;">
           <h3 style="margin:0; font-size:1.05em;">Answer Key &amp; Detailed Explanations</h3>
@@ -857,31 +715,72 @@
     </section>
   </div>
 
-  <!-- Static JS Data Files (Works on GitHub Pages AND local file://) -->
+  <!-- GS Index (Live Quiz Modules load lazily on demand & cache via sw.js) -->
   <script src="data/gs-index.js"></script>
-  <script src="data/quizzes/modern-history-advent.js"></script>
 
   <script>
+    window.GS_QUIZZES = window.GS_QUIZZES || {};
+    const quizLoadPromises = new Map();
+    const quizMetaMap = new Map();
+    for (const s of window.GS_INDEX) {
+      for (const t of s.topics) {
+        if (t.quizKey) quizMetaMap.set(t.quizKey, t);
+      }
+    }
+
+    function loadQuizFile(quizKey) {
+      if (window.GS_QUIZZES[quizKey]) return Promise.resolve(window.GS_QUIZZES[quizKey]);
+      if (quizLoadPromises.has(quizKey)) return quizLoadPromises.get(quizKey);
+      const topic = quizMetaMap.get(quizKey);
+      if (!topic || !topic.file) return Promise.reject(new Error("Quiz metadata missing for " + quizKey));
+      const p = new Promise((resolve, reject) => {
+        const sc = document.createElement("script");
+        sc.src = topic.file;
+        sc.async = true;
+        sc.onload = () => {
+          if (window.GS_QUIZZES[quizKey]) resolve(window.GS_QUIZZES[quizKey]);
+          else reject(new Error("Quiz module did not register: " + quizKey));
+        };
+        sc.onerror = () => {
+          quizLoadPromises.delete(quizKey);
+          reject(new Error("Failed to load " + topic.file));
+        };
+        document.body.appendChild(sc);
+      });
+      quizLoadPromises.set(quizKey, p);
+      return p;
+    }
+
+    async function ensureQuizReady(quizKey) {
+      if (quizKey === "__GRAND_MIX__") {
+        const keys = Array.from(quizMetaMap.values()).filter(t => t.file).map(t => t.quizKey);
+        await Promise.all(keys.map(loadQuizFile));
+        return true;
+      }
+      if (quizKey && quizKey.startsWith("__SUBJ_MIX__:")) {
+        const sid = quizKey.slice("__SUBJ_MIX__:".length);
+        const subj = window.GS_INDEX.find(s => s.id === sid);
+        if (!subj) return false;
+        const keys = subj.topics.filter(t => t.quizKey && t.file).map(t => t.quizKey);
+        await Promise.all(keys.map(loadQuizFile));
+        return true;
+      }
+      await loadQuizFile(quizKey);
+      return true;
+    }
     const STORAGE_ACTIVE = "complete_gs_active_attempt_v1";
     const STORAGE_HISTORY = "complete_gs_history_v1";
     const STORAGE_PREFS = "complete_gs_prefs_v2";
     const LETTERS = ["A", "B", "C", "D"];
 
     const app = {
-      prefs: { zoom: 1, theme: "classic" }, // 'classic' | 'home' | 'ocean' | 'sun' | 'dark'
+      prefs: { zoom: 1, theme: "classic" },
       currentView: "viewHome",
-      history: {}, // quizKey -> { attempts: N, bestPct: X, lastScore: str }
+      history: {},
       expandedSubjects: new Set(["modern-history"]),
-      topicVisibility: "all", // 'all' | 'live'
-      setup: {
-        quizKey: null,
-        subjectName: "",
-        subtopic: "ALL",
-        count: "ALL",
-        timerMode: "cgl", // 'cgl' (36s/Q => 15m/25Q) | 'fast' (24s/Q => 10m/25Q) | 'none'
-        shuffleOptions: false
-      },
-      active: null, // { quizKey, title, subjectName, questions: [{id, subtopic, q, options, ans, exp}], answers: {}, marked: {}, idx, timerMode, timeLeft, elapsed, shuffleOptions }
+      topicVisibility: "all",
+      setup: { quizKey: null, subjectName: "", subtopic: "ALL", count: "ALL", pickMode: "random", sliceIdx: 0, timerMode: "cgl", shuffleOptions: false },
+      active: null,
       timerId: null,
       reviewFilter: "ALL"
     };
@@ -889,61 +788,35 @@
     const el = (id) => document.getElementById(id);
 
     function loadPrefs() {
-      try {
-        const raw = localStorage.getItem(STORAGE_PREFS);
-        if (raw) Object.assign(app.prefs, JSON.parse(raw));
-      } catch {}
+      try { const raw = localStorage.getItem(STORAGE_PREFS); if (raw) Object.assign(app.prefs, JSON.parse(raw)); } catch {}
       applyPrefs();
     }
-
-    function savePrefs() {
-      try { localStorage.setItem(STORAGE_PREFS, JSON.stringify(app.prefs)); } catch {}
-    }
-
+    function savePrefs() { try { localStorage.setItem(STORAGE_PREFS, JSON.stringify(app.prefs)); } catch {} }
     function applyPrefs() {
       document.documentElement.style.setProperty("--zoom", app.prefs.zoom);
       document.documentElement.classList.remove("theme-home", "theme-ocean", "theme-sun", "theme-dark");
-      if (app.prefs.theme === "home") document.documentElement.classList.add("theme-home");
-      if (app.prefs.theme === "ocean") document.documentElement.classList.add("theme-ocean");
-      if (app.prefs.theme === "sun") document.documentElement.classList.add("theme-sun");
-      if (app.prefs.theme === "dark") document.documentElement.classList.add("theme-dark");
+      if (["home", "ocean", "sun", "dark"].includes(app.prefs.theme)) {
+        document.documentElement.classList.add(`theme-${app.prefs.theme}`);
+      }
       el("zoomLabel").textContent = `${Math.round(app.prefs.zoom * 100)}%`;
       el("themeSelect").value = app.prefs.theme || "classic";
     }
-
     function loadHistory() {
-      try {
-        const raw = localStorage.getItem(STORAGE_HISTORY);
-        if (raw) app.history = JSON.parse(raw);
-      } catch { app.history = {}; }
+      try { const raw = localStorage.getItem(STORAGE_HISTORY); if (raw) app.history = JSON.parse(raw); } catch { app.history = {}; }
     }
-
-    function saveHistory() {
-      try { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(app.history)); } catch {}
-    }
-
+    function saveHistory() { try { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(app.history)); } catch {} }
     function saveActive() {
-      if (!app.active) {
-        try { localStorage.removeItem(STORAGE_ACTIVE); } catch {}
-        return;
-      }
+      if (!app.active) { try { localStorage.removeItem(STORAGE_ACTIVE); } catch {} return; }
       try { localStorage.setItem(STORAGE_ACTIVE, JSON.stringify(app.active)); } catch {}
     }
-
     function loadActive() {
-      try {
-        const raw = localStorage.getItem(STORAGE_ACTIVE);
-        return raw ? JSON.parse(raw) : null;
-      } catch { return null; }
+      try { const raw = localStorage.getItem(STORAGE_ACTIVE); return raw ? JSON.parse(raw) : null; } catch { return null; }
     }
 
     function fmtTime(sec) {
       const s = Math.max(0, Math.floor(sec));
-      const m = String(Math.floor(s / 60)).padStart(2, "0");
-      const r = String(s % 60).padStart(2, "0");
-      return `${m}:${r}`;
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
-
     function shuffleArray(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -952,43 +825,136 @@
       }
       return a;
     }
-
     function shuffleQuestionOptions(q) {
       const indexed = q.options.map((text, idx) => ({ text, isAns: idx === q.ans }));
       const mixed = shuffleArray(indexed);
-      return {
-        ...q,
-        options: mixed.map(x => x.text),
-        ans: mixed.findIndex(x => x.isAns)
-      };
+      return { ...q, options: mixed.map(x => x.text), ans: mixed.findIndex(x => x.isAns) };
     }
 
-    function showView(viewId) {
+    function applyViewDOM(viewId) {
       app.currentView = viewId;
-      ["viewHome", "viewSetup", "viewTest", "viewResults"].forEach(id => {
-        el(id).classList.toggle("hidden", id !== viewId);
-      });
+      ["viewHome", "viewSetup", "viewTest", "viewResults"].forEach(id => el(id).classList.toggle("hidden", id !== viewId));
       el("homeBtn").classList.toggle("hidden", viewId === "viewHome");
       el("topBackBtn").classList.toggle("hidden", viewId === "viewHome");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
-    function goBackSmart() {
-      if (app.currentView === "viewTest") {
-        // Save current progress automatically and return to Setup/Home
-        saveActive();
-        renderHome();
-        showView("viewHome");
-      } else if (app.currentView === "viewResults") {
-        renderHome();
-        showView("viewHome");
-      } else if (app.currentView === "viewSetup") {
-        renderHome();
-        showView("viewHome");
+    function buildHistoryState(viewId, extra = {}) {
+      const s = { view: viewId, modal: false, ...extra };
+      if (viewId === "viewSetup" && !s.quizKey && app.setup && app.setup.quizKey) {
+        s.quizKey = app.setup.quizKey;
+        s.subjectName = app.setup.subjectName;
+      }
+      return s;
+    }
+    function pushNavState(viewId, extra = {}, replace = false) {
+      const st = buildHistoryState(viewId, extra);
+      const hash = st.modal ? "#guide" : `#${viewId.replace("view", "").toLowerCase()}`;
+      try {
+        if (replace) history.replaceState(st, "", hash);
+        else history.pushState(st, "", hash);
+      } catch {}
+    }
+    function showView(viewId, navOpts = {}) {
+      const prevView = app.currentView;
+      applyViewDOM(viewId);
+      if (navOpts.fromPop) return;
+      if (navOpts.replace) {
+        pushNavState(viewId, navOpts.stateExtra || {}, true);
+      } else if (prevView !== viewId || navOpts.forcePush) {
+        pushNavState(viewId, navOpts.stateExtra || {}, false);
       }
     }
+    function goBackSmart() {
+      if (!el("guideModal").classList.contains("hidden")) {
+        closeGuideModal();
+        return;
+      }
+      if (app.currentView !== "viewHome") {
+        if (app.currentView === "viewTest") { saveActive(); stopTimer(); }
+        try {
+          if (history.state && history.state.view && history.state.view !== "viewHome") {
+            history.back();
+            return;
+          }
+        } catch {}
+        renderHome();
+        showView("viewHome", { replace: true });
+      }
+    }
+    function openGuideModal() {
+      el("guideModalGrid").innerHTML = el("homeGuideBody").innerHTML;
+      el("guideModal").classList.remove("hidden");
+      try {
+        const cur = history.state && history.state.view ? history.state : buildHistoryState(app.currentView);
+        history.pushState({ ...cur, modal: true }, "", "#guide");
+      } catch {}
+    }
+    function closeGuideModal(fromPop = false) {
+      if (el("guideModal").classList.contains("hidden")) return;
+      el("guideModal").classList.add("hidden");
+      if (!fromPop) {
+        try {
+          if (history.state && history.state.modal) history.back();
+        } catch {}
+      }
+    }
+    window.addEventListener("popstate", (e) => {
+      const st = e.state;
+      // Close Guide modal if navigating back from #guide
+      if (!el("guideModal").classList.contains("hidden") && (!st || !st.modal)) {
+        closeGuideModal(true);
+      }
+      if (!st || !st.view) {
+        if (app.currentView === "viewTest") { saveActive(); stopTimer(); }
+        renderHome();
+        applyViewDOM("viewHome");
+        return;
+      }
+      if (st.modal) {
+        el("guideModalGrid").innerHTML = el("homeGuideBody").innerHTML;
+        el("guideModal").classList.remove("hidden");
+      }
+      if (app.currentView === "viewTest" && st.view !== "viewTest") {
+        saveActive();
+        stopTimer();
+      }
+      if (st.view === "viewHome") {
+        renderHome();
+        applyViewDOM("viewHome");
+      } else if (st.view === "viewSetup") {
+        if (st.quizKey && (quizMetaMap.has(st.quizKey) || st.quizKey === "__GRAND_MIX__" || st.quizKey.startsWith("__SUBJ_MIX__:"))) {
+          openSetup(st.quizKey, st.subjectName || "", Boolean(st.defaultQuick), { fromPop: true });
+        } else {
+          renderHome();
+          applyViewDOM("viewHome");
+        }
+      } else if (st.view === "viewTest") {
+        if (!app.active) {
+          const s = loadActive();
+          if (s) app.active = s;
+        }
+        if (app.active) {
+          startTimer();
+          renderTest();
+          applyViewDOM("viewTest");
+        } else if (app.lastCompleted) {
+          renderResults();
+          applyViewDOM("viewResults");
+        } else {
+          renderHome();
+          applyViewDOM("viewHome");
+        }
+      } else if (st.view === "viewResults") {
+        if (app.lastCompleted) {
+          renderResults();
+          applyViewDOM("viewResults");
+        } else {
+          renderHome();
+          applyViewDOM("viewHome");
+        }
+      }
+    });
 
-    /* === HOME TREE === */
     function renderHome() {
       stopTimer();
       const saved = loadActive();
@@ -1002,7 +968,6 @@
 
       const query = el("topicSearch").value.trim().toLowerCase();
       const onlyLive = app.topicVisibility === "live";
-
       el("filterAllTopics").className = `btn ${!onlyLive ? "btn-primary" : ""}`;
       el("filterLiveTopics").className = `btn ${onlyLive ? "btn-success" : ""}`;
 
@@ -1011,18 +976,14 @@
 
       for (const subj of window.GS_INDEX) {
         const subjMatches = subj.name.toLowerCase().includes(query);
-        let topics = query && !subjMatches
-          ? subj.topics.filter(t => t.title.toLowerCase().includes(query))
-          : subj.topics;
-
+        let topics = query && !subjMatches ? subj.topics.filter(t => t.title.toLowerCase().includes(query)) : subj.topics;
         if (onlyLive) {
-          topics = topics.filter(t => t.quizKey && window.GS_QUIZZES[t.quizKey]);
+          topics = topics.filter(t => t.quizKey && ((t.file && t.count > 0) || (window.GS_QUIZZES && window.GS_QUIZZES[t.quizKey])));
           if (topics.length === 0) continue;
         }
-
         if (query && !subjMatches && topics.length === 0) continue;
 
-        const liveCount = subj.topics.filter(t => t.quizKey && window.GS_QUIZZES[t.quizKey]).length;
+        const liveCount = subj.topics.filter(t => t.quizKey && ((t.file && t.count > 0) || (window.GS_QUIZZES && window.GS_QUIZZES[t.quizKey]))).length;
         const isOpen = (query || onlyLive) ? true : app.expandedSubjects.has(subj.id);
 
         const card = document.createElement("div");
@@ -1034,35 +995,36 @@
               <span>${subj.name}</span>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
+              ${liveCount > 0 ? `<button class="btn btn-primary subj-mix-btn" data-subjid="${subj.id}" style="padding:3px 9px; font-size:0.72em; border-radius:999px;" title="Practice mixed 30/40/50 Qs from all chapters of ${subj.name}">⚡ Mix</button>` : ""}
               ${liveCount > 0 ? `<span class="badge badge-live">${liveCount} Live</span>` : `<span class="badge badge-soon">${subj.topics.length} Topics</span>`}
               <span style="font-size:0.85em; color:var(--muted);">${isOpen ? "▾" : "▸"}</span>
             </div>
           </div>
           <div class="topic-list ${isOpen ? "" : "collapsed"}">
-            ${topics.map((t, idx) => {
-              const quiz = t.quizKey && window.GS_QUIZZES[t.quizKey];
-              if (quiz) {
+            ${topics.map((t) => {
+              const preLoaded = Boolean(t.quizKey && window.GS_QUIZZES && window.GS_QUIZZES[t.quizKey]);
+              const isLive = Boolean((t.quizKey && t.file && t.count > 0) || preLoaded);
+              const qCount = t.count || (preLoaded ? window.GS_QUIZZES[t.quizKey].questions.length : 0);
+              if (isLive) {
                 const hist = app.history[t.quizKey];
                 const histBadge = hist
                   ? `<span class="badge badge-info">Best ${hist.bestPct}%</span>`
-                  : `<span class="badge badge-live">${quiz.questions.length} MCQs</span>`;
-                return `
-                  <div class="topic-item live" data-quiz="${t.quizKey}" data-subjname="${subj.name}">
-                    <span style="font-weight:700;">${idx + 1}. ${t.title}</span>
-                    ${histBadge}
-                  </div>`;
+                  : `<span class="badge badge-live">${qCount} MCQs</span>`;
+                return `<div class="topic-item live" data-quiz="${t.quizKey}" data-subjname="${subj.name}"><span style="font-weight:700;">${t.title}</span>${histBadge}</div>`;
               }
-              return `
-                <div class="topic-item">
-                  <span style="color:var(--muted);">${idx + 1}. ${t.title}</span>
-                  <span class="badge badge-soon">Soon</span>
-                </div>`;
+              return `<div class="topic-item"><span style="color:var(--muted);">${t.title}</span><span class="badge badge-soon">Soon</span></div>`;
             }).join("")}
           </div>
         `;
         grid.appendChild(card);
       }
 
+      grid.querySelectorAll(".subj-mix-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openSubjectMixSetup(btn.dataset.subjid);
+        });
+      });
       grid.querySelectorAll(".subject-head").forEach(head => {
         head.addEventListener("click", () => {
           const sid = head.dataset.subj;
@@ -1071,24 +1033,100 @@
           renderHome();
         });
       });
-
       grid.querySelectorAll(".topic-item.live").forEach(item => {
         item.addEventListener("click", () => openSetup(item.dataset.quiz, item.dataset.subjname));
       });
     }
 
-    /* === SETUP === */
-    function openSetup(quizKey, subjectName) {
-      const quiz = window.GS_QUIZZES[quizKey];
+    function getQuizObject(quizKey) {
+      if (quizKey === "__GRAND_MIX__") {
+        const questions = [];
+        const subtopics = [];
+        for (const subj of window.GS_INDEX) {
+          subtopics.push(subj.name);
+          for (const t of subj.topics) {
+            const qz = t.quizKey && window.GS_QUIZZES[t.quizKey];
+            if (!qz) continue;
+            for (const q of qz.questions) {
+              questions.push({ ...q, id: `${t.quizKey}#${q.id}`, subtopic: subj.name });
+            }
+          }
+        }
+        return { title: "Grand Mix — All Live GS Subjects", subject: "Complete GS", subtopics, questions };
+      }
+      if (quizKey && quizKey.startsWith("__SUBJ_MIX__:")) {
+        const sid = quizKey.slice("__SUBJ_MIX__:".length);
+        const subj = window.GS_INDEX.find(s => s.id === sid);
+        if (!subj) return null;
+        const questions = [];
+        const subtopics = [];
+        for (const t of subj.topics) {
+          const qz = t.quizKey && window.GS_QUIZZES[t.quizKey];
+          if (!qz) continue;
+          subtopics.push(t.title);
+          for (const q of qz.questions) {
+            questions.push({ ...q, id: `${t.quizKey}#${q.id}`, subtopic: t.title });
+          }
+        }
+        return { title: `${subj.name} — Full Subject Mixed Test`, subject: subj.name, subtopics, questions };
+      }
+      return window.GS_QUIZZES[quizKey];
+    }
+
+    function openSubjectMixSetup(subjId) {
+      const subj = window.GS_INDEX.find(s => s.id === subjId);
+      if (!subj) return;
+      openSetup(`__SUBJ_MIX__:${subjId}`, subj.name, true);
+    }
+
+    async function openSetup(quizKey, subjectName, defaultQuick = false, navOpts = {}) {
+      const banner = el("loadStatusBanner");
+      banner.classList.remove("hidden");
+      banner.textContent = quizKey === "__GRAND_MIX__"
+        ? "Loading all live GS chapters..."
+        : quizKey.startsWith("__SUBJ_MIX__:")
+        ? `Loading all chapters for ${subjectName}...`
+        : `Loading ${subjectName} quiz...`;
+      try {
+        await ensureQuizReady(quizKey);
+      } catch (err) {
+        banner.style.borderColor = "var(--danger)";
+        banner.style.color = "var(--danger)";
+        banner.textContent = "Unable to load this quiz right now (check connection if visiting online for the first time).";
+        return;
+      }
+      banner.classList.add("hidden");
+      banner.style.borderColor = "var(--info)";
+      banner.style.color = "var(--info)";
+
+      const quiz = getQuizObject(quizKey);
       if (!quiz) return;
       const hist = app.history[quizKey];
+      const defCount = defaultQuick && quiz.questions.length >= 30 ? "30" : "ALL";
+      const isSpecialMix = quizKey === "__GRAND_MIX__" || quizKey.startsWith("__SUBJ_MIX__:");
+      const subjObj = window.GS_INDEX.find(s => s.name === subjectName);
+      const hasPrevAttempt = Boolean(hist && hist.attempts > 0);
+      app.setup = {
+        quizKey, subjectName, subtopic: "ALL", count: defCount,
+        pickMode: "random", sliceIdx: 0, timerMode: "cgl",
+        shuffleQuestions: Boolean(isSpecialMix || hasPrevAttempt),
+        shuffleOptions: hasPrevAttempt,
+        fullShuffleQs: Boolean(isSpecialMix || hasPrevAttempt),
+        customMode: "count",
+        customCount: Math.min(30, quiz.questions.length),
+        customFrom: 1,
+        customTo: Math.min(30, quiz.questions.length),
+        customShuffleOrder: true
+      };
 
-      app.setup.quizKey = quizKey;
-      app.setup.subjectName = subjectName;
-      app.setup.subtopic = "ALL";
-      app.setup.count = "ALL";
-      app.setup.timerMode = "cgl";
-      app.setup.shuffleOptions = Boolean(hist && hist.attempts > 0);
+      const switchBtn = el("switchToSubjMixBtn");
+      if (!isSpecialMix && subjObj) {
+        switchBtn.classList.remove("hidden");
+        switchBtn.textContent = `⚡ Switch to ${subjObj.name} Mix`;
+        switchBtn.onclick = () => openSetup(`__SUBJ_MIX__:${subjObj.id}`, subjObj.name, true, { forcePush: true });
+      } else {
+        switchBtn.classList.add("hidden");
+      }
 
       el("setupSubjectBadge").textContent = subjectName;
       el("setupTitle").textContent = quiz.title;
@@ -1097,107 +1135,197 @@
         ? `<span class="badge badge-info">Attempts: ${hist.attempts} &middot; Best: ${hist.bestScore}</span>`
         : `<span class="badge badge-live">${quiz.questions.length} Questions Ready</span>`;
 
-      const sel = el("setupSubtopic");
-      sel.innerHTML = `<option value="ALL">All Sub-topics (${quiz.questions.length} Qs)</option>` +
-        quiz.subtopics.map(st => {
-          const c = quiz.questions.filter(q => q.subtopic === st).length;
-          return `<option value="${st}">${st} (${c} Qs)</option>`;
-        }).join("");
+      el("setupSubtopic").innerHTML = `<option value="ALL">All Sub-topics / Chapters (${quiz.questions.length} Qs)</option>` +
+        quiz.subtopics.map(st => `<option value="${st}">${st} (${quiz.questions.filter(q => q.subtopic === st).length} Qs)</option>`).join("");
 
       renderSetupChoices();
-      showView("viewSetup");
+      showView("viewSetup", { ...navOpts, stateExtra: { quizKey, subjectName, defaultQuick } });
     }
 
     function getSetupPool() {
-      const quiz = window.GS_QUIZZES[app.setup.quizKey];
-      let pool = app.setup.subtopic === "ALL"
-        ? quiz.questions
-        : quiz.questions.filter(q => q.subtopic === app.setup.subtopic);
-      if (app.setup.count !== "ALL") {
-        const n = Number(app.setup.count);
-        if (pool.length > n) pool = shuffleArray(pool).slice(0, n);
+      const quiz = getQuizObject(app.setup.quizKey);
+      let pool = app.setup.subtopic === "ALL" ? quiz.questions : quiz.questions.filter(q => q.subtopic === app.setup.subtopic);
+      if (app.setup.count === "ALL") {
+        return app.setup.fullShuffleQs ? shuffleArray(pool) : pool;
+      }
+      if (app.setup.count === "CUSTOM") {
+        if (app.setup.customMode === "range") {
+          const fromIdx = Math.max(1, Math.min(pool.length, Number(app.setup.customFrom) || 1));
+          const toIdx = Math.max(fromIdx, Math.min(pool.length, Number(app.setup.customTo) || pool.length));
+          let sliced = pool.slice(fromIdx - 1, toIdx);
+          if (app.setup.customShuffleOrder) sliced = shuffleArray(sliced);
+          return sliced;
+        }
+        const cnt = Math.max(1, Math.min(pool.length, Number(app.setup.customCount) || 1));
+        return shuffleArray(pool).slice(0, cnt);
+      }
+      const n = Number(app.setup.count);
+      if (pool.length > n) {
+        if (app.setup.pickMode === "slice") {
+          const start = app.setup.sliceIdx * n;
+          return pool.slice(start, start + n);
+        }
+        return shuffleArray(pool).slice(0, n);
       }
       return pool;
     }
 
     function renderSetupChoices() {
-      const quiz = window.GS_QUIZZES[app.setup.quizKey];
-      const poolLen = app.setup.subtopic === "ALL"
-        ? quiz.questions.length
-        : quiz.questions.filter(q => q.subtopic === app.setup.subtopic).length;
-      const effectiveCount = app.setup.count === "ALL" ? poolLen : Math.min(Number(app.setup.count), poolLen);
+      const quiz = getQuizObject(app.setup.quizKey);
+      const poolLen = app.setup.subtopic === "ALL" ? quiz.questions.length : quiz.questions.filter(q => q.subtopic === app.setup.subtopic).length;
 
+      let effectiveCount = poolLen;
+      if (app.setup.count === "CUSTOM") {
+        if (app.setup.customMode === "range") {
+          const f = Math.max(1, Math.min(poolLen, Number(app.setup.customFrom) || 1));
+          const t = Math.max(f, Math.min(poolLen, Number(app.setup.customTo) || poolLen));
+          app.setup.customFrom = f;
+          app.setup.customTo = t;
+          effectiveCount = t - f + 1;
+        } else {
+          const c = Math.max(1, Math.min(poolLen, Number(app.setup.customCount) || Math.min(30, poolLen)));
+          app.setup.customCount = c;
+          effectiveCount = c;
+        }
+      } else if (app.setup.count !== "ALL") {
+        const numCount = Math.min(Number(app.setup.count), poolLen);
+        effectiveCount = app.setup.pickMode === "slice"
+          ? Math.min(numCount, Math.max(1, poolLen - app.setup.sliceIdx * numCount))
+          : numCount;
+      }
+
+      const presets = [15, 25, 30, 40, 50, 75, 100].filter(n => n < poolLen);
       const countOpts = [
-        { k: "ALL", label: `Full Set (${poolLen} Qs)` },
-        ...(poolLen >= 50 ? [{ k: "50", label: "50 Questions (Mixed)" }] : []),
-        ...(poolLen >= 25 ? [{ k: "25", label: "25 Questions (CGL Tier-1 Size)" }] : [])
+        ...presets.map(n => ({ k: String(n), label: `${n} Qs` })),
+        { k: "CUSTOM", label: "🎯 Custom" },
+        { k: "ALL", label: `Full (${poolLen} Qs)` }
       ];
-      el("countChoices").innerHTML = countOpts.map(o => `
-        <button class="choice-pill ${app.setup.count === o.k ? "selected" : ""}" data-cnt="${o.k}">
-          <span>${o.label}</span>
-          <span>${app.setup.count === o.k ? "✓" : ""}</span>
-        </button>
-      `).join("");
-      el("countChoices").querySelectorAll("button").forEach(b => {
-        b.addEventListener("click", () => { app.setup.count = b.dataset.cnt; renderSetupChoices(); });
-      });
+      el("countChoices").innerHTML = countOpts.map(o => `<button class="choice-pill ${app.setup.count === o.k ? "selected" : ""}" style="flex:1 1 auto; justify-content:center; padding:6px 10px;" data-cnt="${o.k}"><span>${o.label}</span></button>`).join("");
+      el("countChoices").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        app.setup.count = b.dataset.cnt;
+        app.setup.sliceIdx = 0;
+        if (app.setup.count === "CUSTOM") {
+          app.setup.customCount = Math.max(1, Math.min(poolLen, app.setup.customCount || Math.min(30, poolLen)));
+          app.setup.customFrom = Math.max(1, Math.min(poolLen, app.setup.customFrom || 1));
+          app.setup.customTo = Math.max(app.setup.customFrom, Math.min(poolLen, app.setup.customTo || poolLen));
+        }
+        renderSetupChoices();
+      }));
 
-      const cglSec = effectiveCount * 36; // 15 min / 25 Qs = 36s per Q
-      const fastSec = effectiveCount * 24; // 10 min / 25 Qs = 24s per Q
+      const pickBox = el("pickModeChoices");
+      const sliceEl = el("setupSlice");
+      const customEl = el("customRangePanel");
+
+      if (app.setup.count === "ALL") {
+        pickBox.innerHTML = [
+          { k: false, label: "📋 Book Order" },
+          { k: true, label: "🎲 Mix All Questions" }
+        ].map(m => `<button class="choice-pill ${app.setup.fullShuffleQs === m.k ? "selected" : ""}" style="flex:1; justify-content:center; padding:6px 8px;" data-fullmix="${m.k}">${m.label}</button>`).join("");
+        pickBox.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          app.setup.fullShuffleQs = b.dataset.fullmix === "true";
+          app.setup.shuffleQuestions = app.setup.fullShuffleQs;
+          renderSetupChoices();
+        }));
+        sliceEl.classList.add("hidden");
+        customEl.classList.add("hidden");
+      } else if (app.setup.count === "CUSTOM") {
+        pickBox.innerHTML = [
+          { k: "count", label: "🎲 Custom Mix Count" },
+          { k: "range", label: "🎯 Custom Q# – Q# Range" }
+        ].map(m => `<button class="choice-pill ${app.setup.customMode === m.k ? "selected" : ""}" style="flex:1; justify-content:center; padding:6px 8px;" data-cm="${m.k}">${m.label}</button>`).join("");
+        pickBox.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          app.setup.customMode = b.dataset.cm;
+          renderSetupChoices();
+        }));
+        sliceEl.classList.add("hidden");
+        customEl.classList.remove("hidden");
+        if (app.setup.customMode === "range") {
+          customEl.innerHTML = `
+            <span>From Q</span>
+            <input id="customFromInput" type="number" min="1" max="${poolLen}" value="${app.setup.customFrom}" />
+            <span>to Q</span>
+            <input id="customToInput" type="number" min="1" max="${poolLen}" value="${app.setup.customTo}" />
+            <span style="color:var(--muted);">(${effectiveCount} Qs)</span>
+            <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; width:100%; margin-top:4px;">
+              <input id="customShufOrderChk" type="checkbox" ${app.setup.customShuffleOrder ? "checked" : ""} />
+              <span>🎲 Mix / Shuffle order inside selected Q# range</span>
+            </label>`;
+          el("customFromInput").addEventListener("change", (e) => { app.setup.customFrom = Number(e.target.value); renderSetupChoices(); });
+          el("customToInput").addEventListener("change", (e) => { app.setup.customTo = Number(e.target.value); renderSetupChoices(); });
+          el("customShufOrderChk").addEventListener("change", (e) => { app.setup.customShuffleOrder = e.target.checked; });
+        } else {
+          customEl.innerHTML = `
+            <span>Pick</span>
+            <input id="customCountInput" type="number" min="1" max="${poolLen}" value="${app.setup.customCount}" />
+            <span>random mixed Qs (1 – ${poolLen})</span>`;
+          el("customCountInput").addEventListener("change", (e) => { app.setup.customCount = Number(e.target.value); renderSetupChoices(); });
+        }
+      } else {
+        const n = Number(app.setup.count);
+        pickBox.innerHTML = [
+          { k: "random", label: "🎲 Random Mix" },
+          { k: "slice", label: "📋 Sequential Range" }
+        ].map(m => `<button class="choice-pill ${app.setup.pickMode === m.k ? "selected" : ""}" style="flex:1; justify-content:center; padding:6px 8px;" data-pm="${m.k}">${m.label}</button>`).join("");
+        pickBox.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          app.setup.pickMode = b.dataset.pm;
+          app.setup.sliceIdx = 0;
+          renderSetupChoices();
+        }));
+        customEl.classList.add("hidden");
+        const showSliceSel = app.setup.pickMode === "slice";
+        sliceEl.classList.toggle("hidden", !showSliceSel);
+        if (showSliceSel) {
+          const slices = [];
+          for (let i = 0; i * n < poolLen; i++) {
+            const st = i * n + 1;
+            const en = Math.min(poolLen, (i + 1) * n);
+            slices.push(`<option value="${i}">Set ${i + 1}: Q${st} – Q${en} (${en - st + 1} Qs)</option>`);
+          }
+          sliceEl.innerHTML = slices.join("");
+          sliceEl.value = String(app.setup.sliceIdx);
+        }
+      }
+
       const timerOpts = [
-        { k: "cgl", label: "SSC CGL / CHSL Pace (15m / 25 Qs)", sub: fmtTime(cglSec) },
-        { k: "fast", label: "Rapid Speed Drill (10m / 25 Qs)", sub: fmtTime(fastSec) },
+        { k: "cgl", label: "SSC CGL / CHSL Pace (15m / 25 Qs)", sub: fmtTime(effectiveCount * 36) },
+        { k: "fast", label: "Rapid Speed Drill (10m / 25 Qs)", sub: fmtTime(effectiveCount * 24) },
         { k: "none", label: "No Timer (Untimed Practice)", sub: "∞" }
       ];
-      el("timerChoices").innerHTML = timerOpts.map(o => `
-        <button class="choice-pill ${app.setup.timerMode === o.k ? "selected" : ""}" data-tm="${o.k}">
-          <span>${o.label}</span>
-          <strong>${o.sub}</strong>
-        </button>
-      `).join("");
-      el("timerChoices").querySelectorAll("button").forEach(b => {
-        b.addEventListener("click", () => { app.setup.timerMode = b.dataset.tm; renderSetupChoices(); });
-      });
+      el("timerChoices").innerHTML = timerOpts.map(o => `<button class="choice-pill ${app.setup.timerMode === o.k ? "selected" : ""}" data-tm="${o.k}"><span>${o.label}</span><strong>${o.sub}</strong></button>`).join("");
+      el("timerChoices").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { app.setup.timerMode = b.dataset.tm; renderSetupChoices(); }));
 
-      const shufOpts = [
-        { k: true, label: "Shuffle Option Order (Recommended for Reattempts)" },
-        { k: false, label: "Standard Option Order" }
+      const shufQOpts = [
+        { k: true, label: "🔀 Shuffle Question Order (Auto on Reattempt)" },
+        { k: false, label: "📋 Book / Sequential Question Order" }
       ];
-      el("shuffleChoices").innerHTML = shufOpts.map(o => `
-        <button class="choice-pill ${app.setup.shuffleOptions === o.k ? "selected" : ""}" data-sh="${o.k}">
-          <span>${o.label}</span>
-          <span>${app.setup.shuffleOptions === o.k ? "✓" : ""}</span>
-        </button>
-      `).join("");
-      el("shuffleChoices").querySelectorAll("button").forEach(b => {
-        b.addEventListener("click", () => { app.setup.shuffleOptions = b.dataset.sh === "true"; renderSetupChoices(); });
-      });
+      const shufOpts = [
+        { k: true, label: "🔀 Shuffle A/B/C/D Options (Auto on Reattempt)" },
+        { k: false, label: "📋 Standard Option Order" }
+      ];
+      el("shuffleChoices").innerHTML =
+        shufQOpts.map(o => `<button class="choice-pill ${app.setup.shuffleQuestions === o.k ? "selected" : ""}" data-shq="${o.k}"><span>${o.label}</span><span>${app.setup.shuffleQuestions === o.k ? "✓" : ""}</span></button>`).join("") +
+        `<div style="border-top:1px dashed var(--border); margin:4px 0;"></div>` +
+        shufOpts.map(o => `<button class="choice-pill ${app.setup.shuffleOptions === o.k ? "selected" : ""}" data-sh="${o.k}"><span>${o.label}</span><span>${app.setup.shuffleOptions === o.k ? "✓" : ""}</span></button>`).join("");
+      el("shuffleChoices").querySelectorAll("button[data-shq]").forEach(b => b.addEventListener("click", () => {
+        const val = b.dataset.shq === "true";
+        app.setup.shuffleQuestions = val;
+        app.setup.fullShuffleQs = val;
+        renderSetupChoices();
+      }));
+      el("shuffleChoices").querySelectorAll("button[data-sh]").forEach(b => b.addEventListener("click", () => { app.setup.shuffleOptions = b.dataset.sh === "true"; renderSetupChoices(); }));
     }
 
-    /* === ACTIVE TEST === */
     function beginTest() {
-      const quiz = window.GS_QUIZZES[app.setup.quizKey];
+      const quiz = getQuizObject(app.setup.quizKey);
       let pool = getSetupPool();
-      if (app.setup.shuffleOptions) {
-        pool = pool.map(shuffleQuestionOptions);
-      } else {
-        pool = pool.map(q => ({ ...q, options: [...q.options] }));
-      }
+      if (app.setup.shuffleQuestions) pool = shuffleArray(pool);
+      pool = app.setup.shuffleOptions ? pool.map(shuffleQuestionOptions) : pool.map(q => ({ ...q, options: [...q.options] }));
       const n = pool.length;
       const timeLeft = app.setup.timerMode === "cgl" ? n * 36 : app.setup.timerMode === "fast" ? n * 24 : 0;
-
       app.active = {
-        quizKey: app.setup.quizKey,
-        title: quiz.title,
-        subjectName: app.setup.subjectName,
-        questions: pool,
-        answers: {},
-        marked: {},
-        idx: 0,
-        timerMode: app.setup.timerMode,
-        timeLeft,
-        elapsed: 0,
-        shuffleOptions: app.setup.shuffleOptions
+        quizKey: app.setup.quizKey, title: quiz.title, subjectName: app.setup.subjectName,
+        questions: pool, answers: {}, marked: {}, idx: 0, timerMode: app.setup.timerMode,
+        timeLeft, elapsed: 0, shuffleOptions: app.setup.shuffleOptions, shuffleQuestions: app.setup.shuffleQuestions
       };
       saveActive();
       startTimer();
@@ -1205,10 +1333,7 @@
       showView("viewTest");
     }
 
-    function stopTimer() {
-      if (app.timerId) { clearInterval(app.timerId); app.timerId = null; }
-    }
-
+    function stopTimer() { if (app.timerId) { clearInterval(app.timerId); app.timerId = null; } }
     function startTimer() {
       stopTimer();
       app.timerId = setInterval(() => {
@@ -1216,44 +1341,28 @@
         app.active.elapsed++;
         if (app.active.timerMode !== "none") {
           app.active.timeLeft--;
-          if (app.active.timeLeft <= 0) {
-            app.active.timeLeft = 0;
-            saveActive();
-            finishTest(true);
-            return;
-          }
+          if (app.active.timeLeft <= 0) { app.active.timeLeft = 0; saveActive(); finishTest(true); return; }
         }
         saveActive();
         updateTimerText();
       }, 1000);
     }
-
     function updateTimerText() {
       if (!app.active) return;
       const t = el("testTimerVal");
-      if (app.active.timerMode === "none") {
-        t.textContent = fmtTime(app.active.elapsed);
-        t.style.color = "var(--primary)";
-      } else {
-        t.textContent = fmtTime(app.active.timeLeft);
-        t.style.color = app.active.timeLeft <= 60 ? "var(--danger)" : "var(--primary)";
-      }
+      if (app.active.timerMode === "none") { t.textContent = fmtTime(app.active.elapsed); t.style.color = "var(--primary)"; }
+      else { t.textContent = fmtTime(app.active.timeLeft); t.style.color = app.active.timeLeft <= 60 ? "var(--danger)" : "var(--primary)"; }
     }
 
     function renderTest() {
-      const a = app.active;
-      const qs = a.questions;
-      const q = qs[a.idx];
-      const picked = a.answers[q.id];
-      const isMarked = Boolean(a.marked[q.id]);
+      const a = app.active, qs = a.questions, q = qs[a.idx];
+      const picked = a.answers[q.id], isMarked = Boolean(a.marked[q.id]);
 
       el("arenaTitle").textContent = `${a.subjectName} — ${a.title}`;
-      el("arenaSubInfo").textContent = `${qs.length} MCQs · +2 / -0.5` + (a.shuffleOptions ? " · Options Shuffled" : "");
-
+      el("arenaSubInfo").textContent = `${qs.length} MCQs · +2 / -0.5` + (a.shuffleQuestions ? " · Qs Shuffled" : "") + (a.shuffleOptions ? " · Options Shuffled" : "");
       const ansCount = Object.keys(a.answers).length;
-      const revCount = Object.keys(a.marked).filter(k => a.marked[k]).length;
       el("testAnsVal").textContent = ansCount;
-      el("testRevVal").textContent = revCount;
+      el("testRevVal").textContent = Object.keys(a.marked).filter(k => a.marked[k]).length;
       el("testLeftVal").textContent = qs.length - ansCount;
       updateTimerText();
 
@@ -1261,19 +1370,10 @@
       el("qSubtopicBadge").textContent = q.subtopic;
 
       const stBadge = el("qStateBadge");
-      if (picked !== undefined && isMarked) {
-        stBadge.textContent = "Answered & Marked";
-        stBadge.className = "badge"; stBadge.style = "background:var(--review-bg); color:var(--review);";
-      } else if (isMarked) {
-        stBadge.textContent = "Marked for Review";
-        stBadge.className = "badge"; stBadge.style = "background:var(--review-bg); color:var(--review);";
-      } else if (picked !== undefined) {
-        stBadge.textContent = "Answered";
-        stBadge.className = "badge badge-live"; stBadge.style = "";
-      } else {
-        stBadge.textContent = "Not Answered";
-        stBadge.className = "badge badge-soon"; stBadge.style = "";
-      }
+      if (picked !== undefined && isMarked) { stBadge.textContent = "Answered & Marked"; stBadge.className = "badge"; stBadge.style = "background:var(--review-bg); color:var(--review);"; }
+      else if (isMarked) { stBadge.textContent = "Marked for Review"; stBadge.className = "badge"; stBadge.style = "background:var(--review-bg); color:var(--review);"; }
+      else if (picked !== undefined) { stBadge.textContent = "Answered"; stBadge.className = "badge badge-live"; stBadge.style = ""; }
+      else { stBadge.textContent = "Not Answered"; stBadge.className = "badge badge-soon"; stBadge.style = ""; }
 
       el("qText").textContent = q.q;
       el("clearBtn").disabled = picked === undefined;
@@ -1286,22 +1386,16 @@
           <span>${opt}</span>
         </button>
       `).join("");
-
-      el("optionsList").querySelectorAll(".opt-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          a.answers[q.id] = Number(btn.dataset.opt);
-          saveActive();
-          renderTest();
-        });
-      });
+      el("optionsList").querySelectorAll(".opt-btn").forEach(btn => btn.addEventListener("click", () => {
+        a.answers[q.id] = Number(btn.dataset.opt); saveActive(); renderTest();
+      }));
 
       el("prevBtn").disabled = a.idx === 0;
       el("nextBtn").textContent = a.idx === qs.length - 1 ? "Last Question" : "Save & Next →";
       el("nextBtn").disabled = a.idx === qs.length - 1;
 
       el("paletteGrid").innerHTML = qs.map((item, i) => {
-        const hasAns = a.answers[item.id] !== undefined;
-        const hasRev = Boolean(a.marked[item.id]);
+        const hasAns = a.answers[item.id] !== undefined, hasRev = Boolean(a.marked[item.id]);
         let cls = "pal-btn";
         if (hasAns && hasRev) cls += " ans-rev";
         else if (hasRev) cls += " rev";
@@ -1309,73 +1403,50 @@
         if (i === a.idx) cls += " cur";
         return `<button class="${cls}" data-i="${i}">${i + 1}</button>`;
       }).join("");
-
-      el("paletteGrid").querySelectorAll(".pal-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          a.idx = Number(btn.dataset.i);
-          saveActive();
-          renderTest();
-        });
-      });
+      el("paletteGrid").querySelectorAll(".pal-btn").forEach(btn => btn.addEventListener("click", () => {
+        a.idx = Number(btn.dataset.i); saveActive(); renderTest();
+      }));
     }
 
-    /* === SUBMIT & RESULTS === */
     function finishTest(autoByTimer = false) {
       const a = app.active;
       if (!a) return;
-      const ansCount = Object.keys(a.answers).length;
-      const leftCount = a.questions.length - ansCount;
+      const ansCount = Object.keys(a.answers).length, leftCount = a.questions.length - ansCount;
       if (!autoByTimer && leftCount > 0) {
-        const ok = confirm(`You answered ${ansCount} of ${a.questions.length} questions (${leftCount} skipped). Submit now to view both scores and all answers?`);
-        if (!ok) return;
+        if (!confirm(`You answered ${ansCount} of ${a.questions.length} questions (${leftCount} skipped). Submit now to view both scores and all answers?`)) return;
       }
-
       stopTimer();
 
       let correct = 0, wrong = 0;
       for (const q of a.questions) {
         const p = a.answers[q.id];
-        if (p !== undefined) {
-          if (p === q.ans) correct++;
-          else wrong++;
-        }
+        if (p !== undefined) { if (p === q.ans) correct++; else wrong++; }
       }
-      const totalQ = a.questions.length;
-      const attempted = correct + wrong;
-      const skipped = totalQ - attempted;
-      const score = correct * 2 - wrong * 0.5;
-      const maxTotal = totalQ * 2;
-      const maxAttempted = attempted * 2;
+      const totalQ = a.questions.length, attempted = correct + wrong, skipped = totalQ - attempted;
+      const score = correct * 2 - wrong * 0.5, maxTotal = totalQ * 2, maxAttempted = attempted * 2;
       const totalPct = maxTotal > 0 ? ((score / maxTotal) * 100).toFixed(1) : "0.0";
       const attemptPct = maxAttempted > 0 ? ((score / maxAttempted) * 100).toFixed(1) : "0.0";
       const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
 
-      // Save to history in localStorage
       const prev = app.history[a.quizKey] || { attempts: 0, bestPct: -999, lastScore: "" };
-      const numPct = Number(totalPct);
       app.history[a.quizKey] = {
         attempts: prev.attempts + 1,
-        bestPct: Math.max(prev.bestPct, numPct),
+        bestPct: Math.max(prev.bestPct, Number(totalPct)),
         lastScore: `${score.toFixed(1)}/${maxTotal}`
       };
       saveHistory();
 
       app.lastCompleted = {
-        quizKey: a.quizKey,
-        subjectName: a.subjectName,
-        title: a.title,
-        questions: a.questions,
-        answers: a.answers,
-        marked: a.marked || {},
-        correct, wrong, skipped, attempted, totalQ,
-        score, maxTotal, maxAttempted, totalPct, attemptPct, acc,
-        elapsed: a.elapsed
+        quizKey: a.quizKey, subjectName: a.subjectName, title: a.title,
+        questions: a.questions, answers: a.answers, marked: a.marked || {},
+        correct, wrong, skipped, attempted, totalQ, score, maxTotal, maxAttempted,
+        totalPct, attemptPct, acc, elapsed: a.elapsed
       };
       app.active = null;
       saveActive();
       app.reviewFilter = "ALL";
       renderResults();
-      showView("viewResults");
+      showView("viewResults", { replace: true });
     }
 
     function renderResults() {
@@ -1385,11 +1456,8 @@
       el("resTitle").textContent = `${r.subjectName} — ${r.title}`;
       el("resTotalScore").textContent = `${r.score.toFixed(1)} / ${r.maxTotal}`;
       el("resTotalSub").textContent = `Overall Percentage: ${r.totalPct}% · (+${(r.correct * 2).toFixed(1)} − ${(r.wrong * 0.5).toFixed(1)} penalty)`;
-
       el("resAttemptScore").textContent = `${r.score.toFixed(1)} / ${r.maxAttempted}`;
-      el("resAttemptSub").textContent = r.attempted > 0
-        ? `On ${r.attempted} Attempted Qs: ${r.attemptPct}% · Accuracy: ${r.acc}%`
-        : "No questions were attempted.";
+      el("resAttemptSub").textContent = r.attempted > 0 ? `On ${r.attempted} Attempted Qs: ${r.attemptPct}% · Accuracy: ${r.acc}%` : "No questions were attempted.";
 
       const avgSec = r.totalQ > 0 ? (r.elapsed / r.totalQ) : 0;
       el("resCorrect").textContent = r.correct;
@@ -1397,9 +1465,7 @@
       el("resSkipped").textContent = r.skipped;
       el("resTime").textContent = `${fmtTime(r.elapsed)} (${avgSec.toFixed(1)}s/Q)`;
 
-      // 1. Penalty Diagnosis
-      const posMarks = r.correct * 2;
-      const negMarks = r.wrong * 0.5;
+      const posMarks = r.correct * 2, negMarks = r.wrong * 0.5;
       let penaltyVerdict = "";
       if (r.wrong === 0 && r.correct > 0) {
         penaltyVerdict = `<span class="badge badge-live">Zero Negative Penalty</span><div style="margin-top:6px;">You earned <strong>+${posMarks.toFixed(1)}</strong> with <strong>0 wrong guesses</strong>. Clean exam discipline!</div>`;
@@ -1412,32 +1478,22 @@
       }
       el("diagPenaltyBox").innerHTML = `<div style="font-weight:800; margin-bottom:6px; color:var(--danger);">1. Negative Marking Diagnosis</div>${penaltyVerdict}`;
 
-      // 2. Direct Answers vs Marked for Review Accuracy
       let dirRight = 0, dirWrong = 0, mrkRight = 0, mrkWrong = 0;
       for (const q of r.questions) {
         const p = r.answers[q.id];
         if (p === undefined) continue;
-        const isMrk = Boolean(r.marked && r.marked[q.id]);
-        if (isMrk) {
-          if (p === q.ans) mrkRight++; else mrkWrong++;
-        } else {
-          if (p === q.ans) dirRight++; else dirWrong++;
-        }
+        if (r.marked && r.marked[q.id]) { if (p === q.ans) mrkRight++; else mrkWrong++; }
+        else { if (p === q.ans) dirRight++; else dirWrong++; }
       }
-      const dirTot = dirRight + dirWrong;
-      const mrkTot = mrkRight + mrkWrong;
+      const dirTot = dirRight + dirWrong, mrkTot = mrkRight + mrkWrong;
       const dirAcc = dirTot > 0 ? Math.round((dirRight / dirTot) * 100) : 0;
       const mrkAcc = mrkTot > 0 ? Math.round((mrkRight / mrkTot) * 100) : 0;
-      const dirNet = dirRight * 2 - dirWrong * 0.5;
-      const mrkNet = mrkRight * 2 - mrkWrong * 0.5;
-      let mrkAdvice = "";
-      if (mrkTot === 0) {
-        mrkAdvice = `<div style="color:var(--muted); margin-top:4px;">Tip: Click <strong>⚑ Mark Review</strong> on 50-50 doubtful questions during the test to measure if your guesses help or hurt.</div>`;
-      } else if (mrkNet > 0) {
-        mrkAdvice = `<div style="color:var(--success); margin-top:4px; font-weight:600;">Your Marked-for-Review guesses gained +${mrkNet.toFixed(1)} marks (${mrkAcc}% acc).</div>`;
-      } else {
-        mrkAdvice = `<div style="color:var(--danger); margin-top:4px; font-weight:600;">Your Marked-for-Review guesses hurt your score (${mrkNet.toFixed(1)} marks, ${mrkAcc}% acc) — skip doubtful ones!</div>`;
-      }
+      const dirNet = dirRight * 2 - dirWrong * 0.5, mrkNet = mrkRight * 2 - mrkWrong * 0.5;
+      let mrkAdvice = mrkTot === 0
+        ? `<div style="color:var(--muted); margin-top:4px;">Tip: Click <strong>⚑ Mark Review</strong> on doubtful questions during the test to measure whether guesses help or hurt.</div>`
+        : mrkNet > 0
+        ? `<div style="color:var(--success); margin-top:4px; font-weight:600;">Your Marked-for-Review guesses gained +${mrkNet.toFixed(1)} marks (${mrkAcc}% acc).</div>`
+        : `<div style="color:var(--danger); margin-top:4px; font-weight:600;">Your Marked-for-Review guesses hurt your score (${mrkNet.toFixed(1)} marks, ${mrkAcc}% acc) — skip doubtful ones!</div>`;
       el("diagReviewBox").innerHTML = `
         <div style="font-weight:800; margin-bottom:6px; color:var(--review);">2. Direct vs. Marked-for-Review</div>
         <div><strong>Direct (Confident):</strong> ${dirRight}/${dirTot} (${dirAcc}% acc · ${dirNet >= 0 ? "+" : ""}${dirNet.toFixed(1)} marks)</div>
@@ -1445,27 +1501,13 @@
         ${mrkAdvice}
       `;
 
-      // 3. Speed & Exam Readiness Verdict
-      const numTotalPct = Number(r.totalPct);
-      const onPace = avgSec <= 36;
-      let verdictBadge = `<span class="badge badge-warn">Needs More Practice</span>`;
-      let verdictText = "Revise weak sub-topics below before attempting the real exam.";
-      if (r.attempted === 0) {
-        verdictBadge = `<span class="badge badge-soon">Unattempted</span>`;
-        verdictText = "Attempt questions to evaluate speed and readiness.";
-      } else if (numTotalPct >= 70 && r.acc >= 75 && onPace) {
-        verdictBadge = `<span class="badge badge-live">Exam Ready</span>`;
-        verdictText = "Strong score, clean accuracy, and inside the 36s/Q SSC pace.";
-      } else if (numTotalPct >= 70 && !onPace) {
-        verdictBadge = `<span class="badge badge-info">Good Knowledge, Slow Pace</span>`;
-        verdictText = "Accuracy is solid, but try to cut time under 36s/question for CGL/CHSL.";
-      } else if (r.acc < 65 && r.attempted >= Math.ceil(r.totalQ * 0.4)) {
-        verdictBadge = `<span class="badge badge-danger">High Negative Risk</span>`;
-        verdictText = "Too many wrong guesses. Leave unsure options blank to protect your score.";
-      } else if (numTotalPct >= 50) {
-        verdictBadge = `<span class="badge badge-warn">Borderline — Polish Weak Areas</span>`;
-        verdictText = "Focus on the sub-topics marked Weak/Review in the table below.";
-      }
+      const numTotalPct = Number(r.totalPct), onPace = avgSec <= 36;
+      let verdictBadge = `<span class="badge badge-warn">Needs More Practice</span>`, verdictText = "Revise weak sub-topics below before attempting the real exam.";
+      if (r.attempted === 0) { verdictBadge = `<span class="badge badge-soon">Unattempted</span>`; verdictText = "Attempt questions to evaluate speed and readiness."; }
+      else if (numTotalPct >= 70 && r.acc >= 75 && onPace) { verdictBadge = `<span class="badge badge-live">Exam Ready</span>`; verdictText = "Strong score, clean accuracy, and inside the 36s/Q SSC pace."; }
+      else if (numTotalPct >= 70 && !onPace) { verdictBadge = `<span class="badge badge-info">Good Knowledge, Slow Pace</span>`; verdictText = "Accuracy is solid, but try to cut time under 36s/question for CGL/CHSL."; }
+      else if (r.acc < 65 && r.attempted >= Math.ceil(r.totalQ * 0.4)) { verdictBadge = `<span class="badge badge-danger">High Negative Risk</span>`; verdictText = "Too many wrong guesses. Leave unsure options blank to protect your score."; }
+      else if (numTotalPct >= 50) { verdictBadge = `<span class="badge badge-warn">Borderline — Polish Weak Areas</span>`; verdictText = "Focus on the sub-topics marked Weak/Review in the table below."; }
       el("diagSpeedBox").innerHTML = `
         <div style="font-weight:800; margin-bottom:6px; color:var(--info);">3. Speed &amp; Exam Readiness</div>
         ${verdictBadge}
@@ -1473,7 +1515,6 @@
         <div style="margin-top:3px; color:var(--muted);">${verdictText}</div>
       `;
 
-      // 4. Sub-topic Breakdown Table
       const subMap = new Map();
       for (const q of r.questions) {
         if (!subMap.has(q.subtopic)) subMap.set(q.subtopic, { name: q.subtopic, total: 0, right: 0, wrong: 0, skip: 0 });
@@ -1485,41 +1526,17 @@
         else row.wrong++;
       }
       el("subtopicTableBody").innerHTML = Array.from(subMap.values()).map(s => {
-        const subScore = s.right * 2 - s.wrong * 0.5;
-        const subMax = s.total * 2;
-        const subPct = subMax > 0 ? (subScore / subMax) * 100 : 0;
-        const stPill = subPct >= 75
-          ? `<span class="badge badge-live">Strong</span>`
-          : subPct >= 50
-          ? `<span class="badge badge-warn">Review</span>`
-          : `<span class="badge badge-danger">Weak</span>`;
-        return `
-          <tr>
-            <td style="font-weight:700;">${s.name}</td>
-            <td>${s.total}</td>
-            <td style="color:var(--success); font-weight:700;">${s.right}</td>
-            <td style="color:var(--danger); font-weight:700;">${s.wrong}</td>
-            <td style="color:var(--warn); font-weight:700;">${s.skip}</td>
-            <td style="font-weight:800;">${subScore.toFixed(1)} / ${subMax}</td>
-            <td>${stPill}</td>
-          </tr>
-        `;
+        const subScore = s.right * 2 - s.wrong * 0.5, subMax = s.total * 2, subPct = subMax > 0 ? (subScore / subMax) * 100 : 0;
+        const stPill = subPct >= 75 ? `<span class="badge badge-live">Strong</span>` : subPct >= 50 ? `<span class="badge badge-warn">Review</span>` : `<span class="badge badge-danger">Weak</span>`;
+        return `<tr><td style="font-weight:700;">${s.name}</td><td>${s.total}</td><td style="color:var(--success); font-weight:700;">${s.right}</td><td style="color:var(--danger); font-weight:700;">${s.wrong}</td><td style="color:var(--warn); font-weight:700;">${s.skip}</td><td style="font-weight:800;">${subScore.toFixed(1)} / ${subMax}</td><td>${stPill}</td></tr>`;
       }).join("");
 
       const filters = [
-        { k: "ALL", lbl: `All (${r.totalQ})` },
-        { k: "WRONG", lbl: `Wrong (${r.wrong})` },
-        { k: "CORRECT", lbl: `Correct (${r.correct})` },
-        { k: "SKIPPED", lbl: `Skipped (${r.skipped})` }
+        { k: "ALL", lbl: `All (${r.totalQ})` }, { k: "WRONG", lbl: `Wrong (${r.wrong})` },
+        { k: "CORRECT", lbl: `Correct (${r.correct})` }, { k: "SKIPPED", lbl: `Skipped (${r.skipped})` }
       ];
-      el("reviewFilterBar").innerHTML = filters.map(f => `
-        <button class="btn ${app.reviewFilter === f.k ? "btn-primary" : ""}" data-rf="${f.k}" style="padding:6px 12px; font-size:0.78em;">
-          ${f.lbl}
-        </button>
-      `).join("");
-      el("reviewFilterBar").querySelectorAll("button").forEach(b => {
-        b.addEventListener("click", () => { app.reviewFilter = b.dataset.rf; renderResults(); });
-      });
+      el("reviewFilterBar").innerHTML = filters.map(f => `<button class="btn ${app.reviewFilter === f.k ? "btn-primary" : ""}" data-rf="${f.k}" style="padding:6px 12px; font-size:0.78em;">${f.lbl}</button>`).join("");
+      el("reviewFilterBar").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { app.reviewFilter = b.dataset.rf; renderResults(); }));
 
       const list = r.questions.filter(q => {
         const p = r.answers[q.id];
@@ -1528,147 +1545,111 @@
         if (app.reviewFilter === "SKIPPED") return p === undefined;
         return true;
       });
-
       if (list.length === 0) {
         el("reviewList").innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">No questions in this filter.</div>`;
         return;
       }
-
-      el("reviewList").innerHTML = list.map((q, idx) => {
-        const origNum = r.questions.indexOf(q) + 1;
-        const p = r.answers[q.id];
-        const isRight = p === q.ans;
-        const isSkip = p === undefined;
+      el("reviewList").innerHTML = list.map(q => {
+        const origNum = r.questions.indexOf(q) + 1, p = r.answers[q.id], isRight = p === q.ans, isSkip = p === undefined;
         const cardCls = isSkip ? "is-skip" : isRight ? "is-correct" : "is-wrong";
-        const badge = isSkip
-          ? `<span class="badge badge-warn">Skipped (0)</span>`
-          : isRight
-          ? `<span class="badge badge-live">Correct (+2.0)</span>`
-          : `<span class="badge badge-danger">Wrong (-0.5)</span>`;
-
+        const badge = isSkip ? `<span class="badge badge-warn">Skipped (0)</span>` : isRight ? `<span class="badge badge-live">Correct (+2.0)</span>` : `<span class="badge badge-danger">Wrong (-0.5)</span>`;
         const optsHtml = q.options.map((opt, i) => {
-          let cls = "rev-opt";
-          let note = "";
-          if (i === q.ans) {
-            cls += " right";
-            note = `<span style="color:var(--success); font-weight:800; font-size:0.82em; flex-shrink:0;">✓ Correct</span>`;
-          } else if (p === i) {
-            cls += " wrong";
-            note = `<span style="color:var(--danger); font-weight:800; font-size:0.82em; flex-shrink:0;">✗ Your Choice</span>`;
-          }
+          let cls = "rev-opt", note = "";
+          if (i === q.ans) { cls += " right"; note = `<span style="color:var(--success); font-weight:800; font-size:0.82em; flex-shrink:0;">✓ Correct</span>`; }
+          else if (p === i) { cls += " wrong"; note = `<span style="color:var(--danger); font-weight:800; font-size:0.82em; flex-shrink:0;">✗ Your Choice</span>`; }
           return `<div class="${cls}"><span><strong>${LETTERS[i]}.</strong> ${opt}</span>${note}</div>`;
         }).join("");
-
         return `
           <div class="review-card ${cardCls}">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span class="badge" style="background:var(--primary); color:#fff;">Q${origNum}</span>
                 <span class="badge badge-info">${q.subtopic}</span>
-              </div>
-              ${badge}
+              </div>${badge}
             </div>
             <div style="font-weight:700; margin-bottom:8px;">${q.q}</div>
             ${optsHtml}
             ${q.exp ? `<div class="exp-box"><strong>Explanation:</strong> ${q.exp}</div>` : ""}
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
-    /* === EVENTS === */
-    el("zoomInBtn").addEventListener("click", () => {
-      app.prefs.zoom = Math.min(1.4, Math.round((app.prefs.zoom + 0.1) * 10) / 10);
-      applyPrefs(); savePrefs();
-    });
-    el("zoomOutBtn").addEventListener("click", () => {
-      app.prefs.zoom = Math.max(0.8, Math.round((app.prefs.zoom - 0.1) * 10) / 10);
-      applyPrefs(); savePrefs();
-    });
-    el("themeSelect").addEventListener("change", (e) => {
-      app.prefs.theme = e.target.value;
-      applyPrefs(); savePrefs();
-    });
+    el("zoomInBtn").addEventListener("click", () => { app.prefs.zoom = Math.min(1.4, Math.round((app.prefs.zoom + 0.1) * 10) / 10); applyPrefs(); savePrefs(); });
+    el("zoomOutBtn").addEventListener("click", () => { app.prefs.zoom = Math.max(0.8, Math.round((app.prefs.zoom - 0.1) * 10) / 10); applyPrefs(); savePrefs(); });
+    el("themeSelect").addEventListener("change", (e) => { app.prefs.theme = e.target.value; applyPrefs(); savePrefs(); });
 
     el("topBackBtn").addEventListener("click", goBackSmart);
     el("topBackSetupBtn").addEventListener("click", goBackSmart);
     el("topBackTestBtn").addEventListener("click", goBackSmart);
     el("topBackResBtn").addEventListener("click", goBackSmart);
-    el("homeBtn").addEventListener("click", () => { renderHome(); showView("viewHome"); });
+    el("howToUseBtn").addEventListener("click", openGuideModal);
+    el("closeGuideModalBtn").addEventListener("click", () => closeGuideModal(false));
+    el("guideModal").addEventListener("click", (e) => { if (e.target === el("guideModal")) closeGuideModal(false); });
+    el("toggleHomeGuideBtn").addEventListener("click", () => el("homeGuideBody").classList.toggle("hidden"));
+    el("homeBtn").addEventListener("click", () => { if (app.currentView === "viewTest") { saveActive(); stopTimer(); } renderHome(); showView("viewHome"); });
     el("resHomeBtn").addEventListener("click", () => { renderHome(); showView("viewHome"); });
-    el("backFromSetupBtn").addEventListener("click", () => { renderHome(); showView("viewHome"); });
+    el("backFromSetupBtn").addEventListener("click", goBackSmart);
+    el("grandMixBtn").addEventListener("click", () => openSetup("__GRAND_MIX__", "Complete GS", true));
     el("topicSearch").addEventListener("input", renderHome);
     el("filterAllTopics").addEventListener("click", () => { app.topicVisibility = "all"; renderHome(); });
     el("filterLiveTopics").addEventListener("click", () => { app.topicVisibility = "live"; renderHome(); });
 
-    el("setupSubtopic").addEventListener("change", (e) => {
-      app.setup.subtopic = e.target.value;
-      app.setup.count = "ALL";
-      renderSetupChoices();
-    });
+    el("setupSubtopic").addEventListener("change", (e) => { app.setup.subtopic = e.target.value; app.setup.count = "ALL"; app.setup.sliceIdx = 0; renderSetupChoices(); });
+    el("setupSlice").addEventListener("change", (e) => { app.setup.sliceIdx = Number(e.target.value); renderSetupChoices(); });
     el("beginTestBtn").addEventListener("click", beginTest);
+    el("resumeNowBtn").addEventListener("click", () => { const s = loadActive(); if (!s) return; app.active = s; startTimer(); renderTest(); showView("viewTest"); });
+    el("discardResumeBtn").addEventListener("click", () => { app.active = null; saveActive(); renderHome(); });
 
-    el("resumeNowBtn").addEventListener("click", () => {
-      const saved = loadActive();
-      if (!saved) return;
-      app.active = saved;
-      startTimer();
-      renderTest();
-      showView("viewTest");
-    });
-    el("discardResumeBtn").addEventListener("click", () => {
-      app.active = null;
-      saveActive();
-      renderHome();
-    });
-
-    el("clearBtn").addEventListener("click", () => {
-      if (!app.active) return;
-      const q = app.active.questions[app.active.idx];
-      delete app.active.answers[q.id];
-      saveActive();
-      renderTest();
-    });
-
-    el("markReviewBtn").addEventListener("click", () => {
-      if (!app.active) return;
-      const q = app.active.questions[app.active.idx];
-      app.active.marked[q.id] = !app.active.marked[q.id];
-      saveActive();
-      renderTest();
-    });
-
-    el("prevBtn").addEventListener("click", () => {
-      if (app.active && app.active.idx > 0) {
-        app.active.idx--;
-        saveActive();
-        renderTest();
-      }
-    });
-    el("nextBtn").addEventListener("click", () => {
-      if (app.active && app.active.idx < app.active.questions.length - 1) {
-        app.active.idx++;
-        saveActive();
-        renderTest();
-      }
-    });
+    el("clearBtn").addEventListener("click", () => { if (!app.active) return; delete app.active.answers[app.active.questions[app.active.idx].id]; saveActive(); renderTest(); });
+    el("markReviewBtn").addEventListener("click", () => { if (!app.active) return; const id = app.active.questions[app.active.idx].id; app.active.marked[id] = !app.active.marked[id]; saveActive(); renderTest(); });
+    el("prevBtn").addEventListener("click", () => { if (app.active && app.active.idx > 0) { app.active.idx--; saveActive(); renderTest(); } });
+    el("nextBtn").addEventListener("click", () => { if (app.active && app.active.idx < app.active.questions.length - 1) { app.active.idx++; saveActive(); renderTest(); } });
 
     el("submitTopBtn").addEventListener("click", () => finishTest(false));
     el("submitSideBtn").addEventListener("click", () => finishTest(false));
-    el("togglePaletteMobile").addEventListener("click", () => {
-      el("palettePanel").classList.toggle("mobile-collapsed");
-    });
+    el("togglePaletteMobile").addEventListener("click", () => el("palettePanel").classList.toggle("mobile-collapsed"));
+    el("reattemptBtn").addEventListener("click", () => { if (app.lastCompleted) openSetup(app.lastCompleted.quizKey, app.lastCompleted.subjectName); });
 
-    el("reattemptBtn").addEventListener("click", () => {
-      if (!app.lastCompleted) return;
-      openSetup(app.lastCompleted.quizKey, app.lastCompleted.subjectName);
-    });
-
-    // Init
     loadPrefs();
     loadHistory();
     renderHome();
-    showView("viewHome");
+    applyViewDOM("viewHome");
+    pushNavState("viewHome", {}, true);
+    let deferredInstallPrompt = null;
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      el("installAppBtn").classList.add("hidden");
+    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      el("installAppBtn").classList.remove("hidden");
+      el("installAppBtn").style.background = "rgba(16, 185, 129, 0.32)";
+      el("installAppBtn").style.borderColor = "rgba(255, 255, 255, 0.7)";
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      el("installAppBtn").classList.add("hidden");
+    });
+    el("installAppBtn").addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch {}
+        deferredInstallPrompt = null;
+        return;
+      }
+      openGuideModal();
+      const cards = el("guideModalGrid").querySelectorAll(".guide-item");
+      const target = cards[cards.length - 2];
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.style.borderColor = "var(--success)";
+      }
+    });
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>

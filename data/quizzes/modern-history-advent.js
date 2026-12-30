@@ -1009,6 +1009,136 @@ window.GS_QUIZZES["mod-advent-british-rise"] = {
       ],
       ans: 1,
       exp: "After the Maratha defeat in 1818 (Treaty of Mandsaur with Holkar and surrender of Baji Rao II), the Peshwaship was abolished and Baji Rao II was sent to Bithoor near Kanpur on a pension."
+    },
+    {
+      id: 81,
+      subtopic: "Mysore & Subsidiary Alliance",
+      q: "Which European military technology did Tipu Sultan famously adopt and deploy effectively against British forces during the Anglo-Mysore Wars?",
+      options: [
+        "Machine guns",
+        "Iron-cased rockets (Mysorean rockets)",
+        "Steam-powered gunboats",
+        "Breech-loading rifles"
+      ],
+      ans: 1,
+      exp: "Tipu Sultan and Haider Ali pioneered military iron-cased rockets ('Mysorean rockets'), which later inspired William Congreve's British rocket designs."
+    },
+    {
+      id: 82,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Which British Act established the Supreme Court at Calcutta (1774), and who served as its first Chief Justice?",
+      options: [
+        "Pitt's India Act, 1784; Warren Hastings",
+        "Regulating Act of 1773; Sir Elijah Impey",
+        "Charter Act of 1813; Sir William Jones",
+        "Charter Act of 1833; Lord Macaulay"
+      ],
+      ans: 1,
+      exp: "The Regulating Act of 1773 provided for establishing the Supreme Court at Fort William (Calcutta) in 1774 with Sir Elijah Impey as its first Chief Justice."
+    },
+    {
+      id: 83,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Which Parliamentary Act introduced the 6-member 'Board of Control' in Britain (associated with British PM William Pitt the Younger) to oversee Indian political affairs?",
+      options: [
+        "Regulating Act of 1773",
+        "Pitt's India Act of 1784",
+        "Charter Act of 1793",
+        "Charter Act of 1833"
+      ],
+      ans: 1,
+      exp: "Pitt's India Act of 1784 established the Board of Control for political/civil/military affairs while leaving commercial affairs to the Court of Directors."
+    },
+    {
+      id: 84,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "In 1772, Warren Hastings set up which two courts at Calcutta (and districts) for civil and criminal judicial reforms respectively?",
+      options: [
+        "High Court and Sessions Court",
+        "Sadr Diwani Adalat (civil) and Sadr Nizamat / Faujdari Adalat (criminal)",
+        "Federal Court and Mayor's Court",
+        "Privy Council and Zila Adalat"
+      ],
+      ans: 1,
+      exp: "Warren Hastings' judicial reforms of 1772 established Diwani Adalats (civil, appellate Sadr Diwani Adalat) and Faujdari Adalats (criminal, appellate Sadr Nizamat Adalat)."
+    },
+    {
+      id: 85,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Who founded the Calcutta Madrasa in 1780–81 (for Arabic, Persian, and Islamic law) and who established the Sanskrit College at Banaras in 1791?",
+      options: [
+        "Lord Cornwallis and Charles Wilkins",
+        "Warren Hastings and Jonathan Duncan",
+        "William Jones and Lord Wellesley",
+        "William Bentinck and Macaulay"
+      ],
+      ans: 1,
+      exp: "Warren Hastings founded the Calcutta Madrasa (1780–81), while British Resident Jonathan Duncan established the Sanskrit College at Banaras in 1791."
+    },
+    {
+      id: 86,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Who led the impeachment trial (1788–1795) against Warren Hastings in the British Parliament following his resignation in 1785?",
+      options: [
+        "William Pitt",
+        "Edmund Burke",
+        "Lord North",
+        "Charles James Fox"
+      ],
+      ans: 1,
+      exp: "Edmund Burke led the famous parliamentary impeachment proceedings against former Governor-General Warren Hastings (connected with controversies such as Maharaja Nand Kumar, Chait Singh of Banaras, and the Begums of Oudh)."
+    },
+    {
+      id: 87,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Which Charter Act ended the East India Company's trade monopoly in India (except tea and trade with China) and allocated ₹1 lakh annually for education?",
+      options: [
+        "Charter Act of 1793",
+        "Charter Act of 1813",
+        "Charter Act of 1833",
+        "Charter Act of 1853"
+      ],
+      ans: 1,
+      exp: "The Charter Act of 1813 abolished the EIC's Indian trade monopoly except for tea and China trade, and provided an annual sum of ₹1 lakh for promoting education in India."
+    },
+    {
+      id: 88,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Which Charter Act completely ended the EIC's commercial activities (including tea and China trade) and made Lord William Bentinck the first Governor-General of India?",
+      options: [
+        "Regulating Act of 1773",
+        "Charter Act of 1813",
+        "Charter Act of 1833",
+        "Charter Act of 1853"
+      ],
+      ans: 2,
+      exp: "The Charter Act of 1833 made the East India Company a purely administrative body and designated the Governor-General of Bengal as the Governor-General of India (first: Lord William Bentinck)."
+    },
+    {
+      id: 89,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Which Charter Act separated the legislative and executive functions of the Governor-General's Council and introduced open competition for Civil Services in principle?",
+      options: [
+        "Charter Act of 1813",
+        "Charter Act of 1833",
+        "Charter Act of 1853",
+        "Government of India Act, 1858"
+      ],
+      ans: 2,
+      exp: "The Charter Act of 1853 separated the legislative and executive functions of the Governor-General's Council and threw open covenanted Civil Service recruitment to open competition."
+    },
+    {
+      id: 90,
+      subtopic: "Anglo-Maratha Wars",
+      q: "Which decisive battles during the Third Anglo-Maratha War (1817–1818) broke Peshwa Baji Rao II's power, ending the Peshwaship in 1818?",
+      options: [
+        "Battle of Assaye and Battle of Argaon",
+        "Battle of Khadki and Battle of Koregaon",
+        "Battle of Wadgaon and Battle of Bassein",
+        "Battle of Buxar and Battle of Wandiwash"
+      ],
+      ans: 1,
+      exp: "During the Third Anglo-Maratha War (1817–18), Peshwa Baji Rao II's forces were defeated at Khadki (1817), Koregaon (1818), and Ashti (1818), ending Maratha Confederacy supremacy."
     }
   ]
 };
