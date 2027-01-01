@@ -1,5 +1,5 @@
 // Offline PWA Service Worker for Complete GS — Topic-Wise Test Hub
-const CACHE_NAME = "complete-gs-pwa-v1";
+const CACHE_NAME = "complete-gs-pwa-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,8 @@ const SHELL_ASSETS = [
   "./icon-512.png"
 ];
 const QUIZ_ASSETS = [
-  "./data/quizzes/modern-history-advent.js"
+  "./data/quizzes/modern-history-advent.js",
+  "./data/quizzes/modern-history-socio.js"
 ];
 
 self.addEventListener("install", (event) => {

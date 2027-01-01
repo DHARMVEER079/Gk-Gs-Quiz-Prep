@@ -70,7 +70,7 @@ window.GS_INDEX = [
     color: "indigo",
     topics: [
       { id: "mod-advent-british-rise", title: "Advent of Europeans & British Rise (incl. Anglo-Maratha)", quizKey: "mod-advent-british-rise", file: "data/quizzes/modern-history-advent.js", count: 90 },
-      { id: "mod-socio-religious", title: "Socio Religious Reforms" },
+      { id: "mod-socio-religious", title: "Socio Religious Reforms", quizKey: "mod-socio-religious", file: "data/quizzes/modern-history-socio.js", count: 110 },
       { id: "mod-revolt-1857", title: "Revolt of 1857" },
       { id: "mod-inc", title: "Indian National Congress" },
       { id: "mod-bengal-partition", title: "Bengal Partition" },
