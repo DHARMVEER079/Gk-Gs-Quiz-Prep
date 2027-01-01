@@ -1030,6 +1030,101 @@ window.GS_QUIZZES["mod-socio-religious"] = {
       options: ["Sister Nivedita", "Annie Besant", "Margaret Cousins", "Sarojini Naidu"],
       ans: 1,
       exp: "Annie Besant (strongly influenced by Hindu philosophy, Karma, and Upanishads) joined the Theosophical Society, founded Central Hindu College at Banaras (1898), became Society President after Olcott's death in 1907, and led the Home Rule League (1916)."
+    },
+    {
+      id: "sr-111",
+      subtopic: "Muslim, Sikh, Parsi & Theosophical Reforms",
+      q: "Who founded the 'Radhasoami Movement' (Radhasoami Satsang) in Agra in 1861?",
+      options: ["Shiv Dayal Saheb (Tulsi Ram)", "Baba Dayal Das", "Swami Dayanand Saraswati", "Guru Ghasidas"],
+      ans: 0,
+      exp: "Shiv Dayal Saheb (Tulsi Ram), a banker from Agra, founded the Radhasoami Satsang in 1861, emphasizing Surat Shabd Yoga and the guidance of a living spiritual master."
+    },
+    {
+      id: "sr-112",
+      subtopic: "Muslim, Sikh, Parsi & Theosophical Reforms",
+      q: "Who started the 'Nirankari Movement' in the 1840s (formally organized around 1851 in Rawalpindi) to worship God as formless (Nirankar) and purge Sikh rituals of idolatry?",
+      options: ["Baba Dayal Das", "Baba Ram Singh", "Bhagat Jawahar Mal", "Khem Singh Bedi"],
+      ans: 0,
+      exp: "Baba Dayal Das founded the Nirankari Movement in Rawalpindi (1840s/1851), emphasizing Guru Nanak's pure message of worshipping the formless God ('Nirankar')."
+    },
+    {
+      id: "sr-113",
+      subtopic: "Muslim, Sikh, Parsi & Theosophical Reforms",
+      q: "Which premier Sikh educational institution was founded in Amritsar in 1892 by leaders of the Singh Sabha Movement?",
+      options: ["DAV College", "Khalsa College", "Guru Nanak Dev University", "National Sikh College"],
+      ans: 1,
+      exp: "Khalsa College, Amritsar was founded in 1892 by the Singh Sabha leaders (with support from Maharaja Hira Singh of Nabha) to combine modern Western learning with Sikh heritage."
+    },
+    {
+      id: "sr-114",
+      subtopic: "Anti-Caste, South Indian & Temple Entry Movements",
+      q: "With financial support from Shahu Maharaj of Kolhapur, which Marathi fortnightly newspaper did Dr. B. R. Ambedkar launch on 31 January 1920 as his first journalistic venture?",
+      options: ["Bahishkrit Bharat", "Mooknayak (Leader of the Voiceless)", "Janata", "Prabuddha Bharat"],
+      ans: 1,
+      exp: "Dr. B. R. Ambedkar started 'Mooknayak' in January 1920 from Bombay (supported by Chhatrapati Shahu Maharaj of Kolhapur) before launching 'Bahishkrit Bharat' in 1927."
+    },
+    {
+      id: "sr-115",
+      subtopic: "Anti-Caste, South Indian & Temple Entry Movements",
+      q: "Which political party was founded by Dr. B. R. Ambedkar in August 1936 to contest the 1937 provincial elections and represent workers and depressed classes?",
+      options: [
+        "All India Depressed Classes Association",
+        "Independent Labour Party (ILP)",
+        "Scheduled Castes Federation",
+        "Republican Party of India"
+      ],
+      ans: 1,
+      exp: "Dr. Ambedkar founded the Independent Labour Party in 1936 (winning 14 of 17 contested seats in Bombay), later forming the Scheduled Castes Federation (1942) and conceiving the Republican Party of India."
+    },
+    {
+      id: "sr-116",
+      subtopic: "Women's Organisations & Pioneers",
+      q: "Who established 'Sharda Sadan' (Home for Learning) in Bombay in 1889 (later moved to Pune) to shelter and educate young Hindu widows?",
+      options: ["Ramabai Ranade", "Pandita Ramabai Saraswati", "Savitribai Phule", "Anandibai Joshi"],
+      ans: 1,
+      exp: "Pandita Ramabai Saraswati founded Sharda Sadan in 1889 (later adding Mukti Mission at Kedgaon) to empower destitute child widows."
+    },
+    {
+      id: "sr-117",
+      subtopic: "Prarthana Samaj, Young Bengal, Dharma Sabha & Western Reformers",
+      q: "Who were the principal founders of the 'Poona Sarvajanik Sabha' established on 2 April 1870 in Pune?",
+      options: [
+        "M. G. Ranade and Ganesh Vasudeo Joshi (Sarvajanik Kaka)",
+        "Bal Gangadhar Tilak and G. G. Agarkar",
+        "Jyotiba Phule and Tarabai Shinde",
+        "Dadoba Pandurang and Atmaram Pandurang"
+      ],
+      ans: 0,
+      exp: "Justice M. G. Ranade, G. V. Joshi ('Sarvajanik Kaka'), and S. H. Chiplunkar founded the Poona Sarvajanik Sabha in 1870 to represent Indian public grievances to the British government."
+    },
+    {
+      id: "sr-118",
+      subtopic: "Arya Samaj, Ramakrishna Mission & Dev Samaj",
+      q: "Who founded the 'Gurukul Kangri' near Haridwar in 1902 as an institution of the Arya Samaj's Mahatma/Gurukul wing?",
+      options: ["Mahatma Hansraj", "Swami Shraddhanand (Munshi Ram)", "Lala Lajpat Rai", "Shiv Narayan Agnihotri"],
+      ans: 1,
+      exp: "Swami Shraddhanand (Mahatma Munshi Ram) founded Gurukul Kangri Vishwavidyalaya in 1902 near Haridwar to promote traditional Vedic education alongside science."
+    },
+    {
+      id: "sr-119",
+      subtopic: "Arya Samaj, Ramakrishna Mission & Dev Samaj",
+      q: "Which English monthly (1896) and Bengali monthly (1899) journals of the Ramakrishna Order were started under Swami Vivekananda's inspiration?",
+      options: [
+        "Prabuddha Bharata (English) and Udbodhan (Bengali)",
+        "Tattvabodhini Patrika (Bengali) and Indian Mirror (English)",
+        "Sambad Kaumudi (Bengali) and Mirat-ul-Akhbar (Persian)",
+        "Young India (English) and Navajivan (Gujarati)"
+      ],
+      ans: 0,
+      exp: "Swami Vivekananda inspired 'Prabuddha Bharata' (Awakened India, 1896, English — still published from Advaita Ashrama, Mayavati) and 'Udbodhan' (1899, Bengali magazine)."
+    },
+    {
+      id: "sr-120",
+      subtopic: "Sati, Widow Remarriage, Marriage Acts & Education",
+      q: "Under which British Governor-General was the Indian Slavery Act (Act V of 1843) enacted, withdrawing legal recognition of slavery across Company territories?",
+      options: ["Lord William Bentinck", "Lord Auckland", "Lord Ellenborough", "Lord Dalhousie"],
+      ans: 2,
+      exp: "During Lord Ellenborough's tenure (1842–1844), Act V of 1843 abolished legal enforcement of slavery across East India Company territories in India."
     }
   ]
 };

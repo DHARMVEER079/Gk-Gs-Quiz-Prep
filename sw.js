@@ -1,5 +1,5 @@
 // Offline PWA Service Worker for Complete GS — Topic-Wise Test Hub
-const CACHE_NAME = "complete-gs-pwa-v2";
+const CACHE_NAME = "complete-gs-pwa-v3";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

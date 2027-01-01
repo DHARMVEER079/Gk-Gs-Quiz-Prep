@@ -1139,6 +1139,336 @@ window.GS_QUIZZES["mod-advent-british-rise"] = {
       ],
       ans: 1,
       exp: "During the Third Anglo-Maratha War (1817–18), Peshwa Baji Rao II's forces were defeated at Khadki (1817), Koregaon (1818), and Ashti (1818), ending Maratha Confederacy supremacy."
+    },
+    {
+      id: 91,
+      subtopic: "Order & Portuguese",
+      q: "Where did the Portuguese establish their first trading factory (and Fort Manuel) in India in 1503?",
+      options: ["Goa", "Cochin", "Calicut", "Daman"],
+      ans: 1,
+      exp: "After Vasco da Gama and Pedro Alvares Cabral's voyages, Afonso de Albuquerque helped set up the first Portuguese factory and fortress (Fort Manuel) at Cochin in 1503."
+    },
+    {
+      id: 92,
+      subtopic: "Order & Portuguese",
+      q: "Who introduced the first printing press in India in Goa in 1556?",
+      options: ["The English", "The Dutch", "The Portuguese", "The French"],
+      ans: 2,
+      exp: "Jesuit missionaries of the Portuguese brought India's first printing press to Goa in 1556, along with crops like tobacco, potato, tomato, maize, cashew, and pineapple."
+    },
+    {
+      id: 93,
+      subtopic: "Order & Portuguese",
+      q: "In 1661, Bombay was gifted to British King Charles II as dowry on marrying Catherine of Braganza (Portuguese princess); in which year did Charles II lease Bombay to the East India Company for £10 per year?",
+      options: ["1661", "1664", "1668", "1687"],
+      ans: 2,
+      exp: "Bombay came under the British Crown as dowry in 1661 and was leased by Charles II to the English East India Company in 1668 for a nominal rent of £10 annually."
+    },
+    {
+      id: 94,
+      subtopic: "Order & Portuguese",
+      q: "During whose reign did the Mughal governor Qasim Khan capture Hooghly from the Portuguese in 1632 to punish them for piracy and slave trading?",
+      options: ["Akbar", "Jahangir", "Shah Jahan", "Aurangzeb"],
+      ans: 2,
+      exp: "In 1632, under Mughal Emperor Shah Jahan, Bengal governor Qasim Khan besieged and captured Hooghly from the Portuguese."
+    },
+    {
+      id: 95,
+      subtopic: "Dutch, English, Danes & French",
+      q: "Who visited Mughal Emperor Jahangir's court as the official ambassador of King James I (1615–1618) and secured farmans allowing English factories in Surat, Agra, Ahmedabad, and Broach?",
+      options: ["William Hawkins", "Sir Thomas Roe", "Job Charnock", "Ralph Fitch"],
+      ans: 1,
+      exp: "While Captain William Hawkins arrived in 1608–09, Sir Thomas Roe served as King James I's ambassador at Jahangir's court (1615–1618) and obtained broad imperial trading privileges."
+    },
+    {
+      id: 96,
+      subtopic: "Dutch, English, Danes & French",
+      q: "In 1632, which ruler issued the 'Golden Farman' granting the English EIC duty-free trading rights in Golconda ports for an annual payment of 500 pagodas?",
+      options: [
+        "Sultan Abdullah Qutb Shah of Golconda",
+        "Mughal Emperor Shah Jahan",
+        "Ali Adil Shah of Bijapur",
+        "Raja of Chandragiri"
+      ],
+      ans: 0,
+      exp: "The Sultan of Golconda (Abdullah Qutb Shah) granted the 'Golden Farman' to the English EIC in 1632 for an annual fee of 500 pagodas."
+    },
+    {
+      id: 97,
+      subtopic: "Dutch, English, Danes & French",
+      q: "Who obtained the lease of Madras from the Raja of Chandragiri in 1639 and built Fort St. George (1640), the first British fortress in India?",
+      options: ["Job Charnock", "Francis Day", "Gerald Aungier", "Sir Charles Eyre"],
+      ans: 1,
+      exp: "Francis Day secured the Madras site in 1639 and built Fort St. George in 1640 (containing St. Mary's Church, the oldest Anglican church in India)."
+    },
+    {
+      id: 98,
+      subtopic: "Dutch, English, Danes & French",
+      q: "Where did the English East India Company establish its first factories in Eastern India (Odisha, 1633) and in Bengal (1651), respectively?",
+      options: [
+        "Hariharpur & Balasore (1633); Hooghly (1651)",
+        "Calcutta (1633); Patna (1651)",
+        "Masulipatnam (1633); Murshidabad (1651)",
+        "Pipli (1633); Chittagong (1651)"
+      ],
+      ans: 0,
+      exp: "In Eastern India, the English opened their earliest factories at Hariharpur and Balasore (Odisha, 1633) and later at Hooghly (Bengal, 1651, during Subahdar Shah Shuja's tenure)."
+    },
+    {
+      id: 99,
+      subtopic: "Dutch, English, Danes & French",
+      q: "Who established the English trading post at Sutanuti (1690) — which merged with Kalikata and Govindapur (1698) to form Calcutta around Fort William (1700)?",
+      options: ["Francis Day", "Job Charnock", "Sir Charles Eyre", "Gerald Aungier"],
+      ans: 1,
+      exp: "Job Charnock established the settlement at Sutanuti in 1690; in 1698 the Company acquired zamindari of Sutanuti, Kalikata, and Govindapur, completing Fort William around 1700 (first President: Sir Charles Eyre)."
+    },
+    {
+      id: 100,
+      subtopic: "Dutch, English, Danes & French",
+      q: "Who founded the French East India Company (Compagnie des Indes Orientales) in 1664 during the reign of King Louis XIV?",
+      options: ["Joseph François Dupleix", "Jean-Baptiste Colbert", "François Caron", "François Martin"],
+      ans: 1,
+      exp: "French Finance Minister Jean-Baptiste Colbert founded the French East India Company in 1664; François Caron set up its first factory at Surat (1668), and François Martin founded Pondicherry (1673–74)."
+    },
+    {
+      id: 101,
+      subtopic: "Dutch, English, Danes & French",
+      q: "Which Danish settlement in Bengal (established 1755) became famous for William Carey's printing press and Serampore Mission before Denmark sold all its Indian settlements to Britain in 1845?",
+      options: ["Tranquebar", "Serampore (Frederiksnagore)", "Chinsurah", "Chandernagore"],
+      ans: 1,
+      exp: "Serampore (near Calcutta) and Tranquebar (Tamil Nadu, 1620) were the chief Danish centers in India; Denmark sold all its Indian possessions to the British EIC in 1845."
+    },
+    {
+      id: 102,
+      subtopic: "Carnatic Wars",
+      q: "In the Battle of St. Thome / Adyar (1746) during the First Carnatic War, a small French force under Captain Paradise defeated the army of which Nawab of Carnatic?",
+      options: ["Chanda Sahib", "Anwar-ud-din Khan", "Dost Ali", "Muhammad Ali Khan Wallajah"],
+      ans: 1,
+      exp: "At the Battle of Adyar / St. Thome (1746), Captain Paradise's small disciplined French force defeated Nawab Anwar-ud-din's much larger army, demonstrating European military superiority over Indian armies."
+    },
+    {
+      id: 103,
+      subtopic: "Carnatic Wars",
+      q: "Which young British officer made his reputation in 1751 by capturing and famously defending Arcot for 53 days during the Second Carnatic War?",
+      options: ["Sir Eyre Coote", "Robert Clive", "Major Stringer Lawrence", "Hector Munro"],
+      ans: 1,
+      exp: "Robert Clive led the famous Siege and Defence of Arcot (1751), reversing French dominance under Dupleix in the Second Carnatic War."
+    },
+    {
+      id: 104,
+      subtopic: "Carnatic Wars",
+      q: "On which exact date was the decisive Battle of Wandiwash fought between Sir Eyre Coote and Comte de Lally?",
+      options: ["23 June 1757", "22 January 1760", "22 October 1764", "14 January 1761"],
+      ans: 1,
+      exp: "The Battle of Wandiwash (Vandavasi, Tamil Nadu) was fought on 22 January 1760, followed by the British capture of Pondicherry in January 1761."
+    },
+    {
+      id: 105,
+      subtopic: "Carnatic Wars",
+      q: "Which provision regarding French factories in India was agreed upon under the Treaty of Paris (1763) ending the Third Carnatic War?",
+      options: [
+        "France retained full military sovereignty over Bengal and Carnatic",
+        "Pondicherry and Chandernagore were returned to France strictly as unfortified trading centres",
+        "France annexed Madras in exchange for Quebec",
+        "All French nationals were expelled permanently from Pondicherry"
+      ],
+      ans: 1,
+      exp: "Under the Treaty of Paris (1763), Pondicherry, Karikal, Mahe, Yanam, and Chandernagore were restored to France purely for commerce, without permission to maintain fortifications or armies."
+    },
+    {
+      id: 106,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "On which exact dates were the Battle of Plassey and the Battle of Buxar fought, respectively?",
+      options: [
+        "23 June 1757 and 22 October 1764",
+        "14 January 1761 and 22 January 1760",
+        "23 June 1756 and 22 October 1765",
+        "12 August 1765 and 23 June 1757"
+      ],
+      ans: 0,
+      exp: "Battle of Plassey was fought on 23 June 1757 (Nadia, Bhagirathi river) and Battle of Buxar on 22 October 1764 (Ganga bank, Bihar)."
+    },
+    {
+      id: 107,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Who introduced the Permanent Settlement (Zamindari System) in Bengal, Bihar, and Orissa in 1793, recognizing Zamindars as hereditary landowners?",
+      options: ["Warren Hastings", "Lord Cornwallis", "Lord Wellesley", "Thomas Munro"],
+      ans: 1,
+      exp: "Lord Cornwallis (planned with Sir John Shore) introduced the Permanent Settlement in 1793: land revenue was permanently fixed, with Zamindars retaining 1/11th and remitting 10/11th to the EIC."
+    },
+    {
+      id: 108,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Under which British land revenue system (implemented in 1820 by Thomas Munro and Captain Alexander Read in Madras & Bombay) was revenue collected directly from individual cultivators?",
+      options: ["Permanent Settlement", "Ryotwari System", "Mahalwari System", "Izaredari System"],
+      ans: 1,
+      exp: "Under the Ryotwari System (1820, Thomas Munro & Alexander Read), peasants ('ryots') were recognized as proprietors and paid land revenue directly to the Company without Zamindar intermediaries."
+    },
+    {
+      id: 109,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Who conceptualized the Mahalwari System (1822) in the North-Western Provinces, Punjab, and Central India, where settlement was made with the whole village community ('Mahal')?",
+      options: ["Lord Cornwallis", "Holt Mackenzie (revised later by Robert Merttins Bird)", "Thomas Munro", "John Shore"],
+      ans: 1,
+      exp: "Holt Mackenzie introduced the Mahalwari System via Regulation VII of 1822 (later modified under Lord William Bentinck and R. M. Bird in 1833), assessing revenue collectively on each village/mahal."
+    },
+    {
+      id: 110,
+      subtopic: "Bengal, Plassey & Buxar",
+      q: "Evaluate the two statements below:\nAssertion (A): The Charter Act of 1853 abolished the East India Company's monopoly of Indian trade.\nReason (R): Under the Government of India Act, 1858, the British Parliament abolished the East India Company's rule altogether and assumed direct governance of India.",
+      options: [
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true but (R) is not the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "(A) is false, but (R) is true"
+      ],
+      ans: 3,
+      exp: "(A) is false because the EIC's monopoly over Indian trade was already ended by the Charter Act of 1813 (except tea/China trade, ended in 1833), NOT 1853. (R) is true: the Government of India Act, 1858 transferred administration from the EIC directly to the British Crown."
+    },
+    {
+      id: 111,
+      subtopic: "Mysore & Subsidiary Alliance",
+      q: "On which exact date and at which place did Tipu Sultan ('Tiger of Mysore') die fighting the British in the Fourth Anglo-Mysore War?",
+      options: ["4 May 1799 at Seringapatam", "18 March 1792 at Mangalore", "7 December 1782 at Chittoor", "4 May 1798 at Madras"],
+      ans: 0,
+      exp: "Tipu Sultan fell defending the fort of Seringapatam on 4 May 1799 during the Fourth Anglo-Mysore War under Lord Wellesley."
+    },
+    {
+      id: 112,
+      subtopic: "Mysore & Subsidiary Alliance",
+      q: "Which was the FIRST state annexed by Lord Dalhousie under the 'Doctrine of Lapse' in 1848 (before Jaitpur, Sambalpur, Jhansi, and Nagpur)?",
+      options: ["Jhansi", "Satara", "Nagpur", "Awadh"],
+      ans: 1,
+      exp: "Satara (1848) was the first state annexed under Dalhousie's Doctrine of Lapse, followed by Jaitpur & Sambalpur (1849), Baghat (1850), Udaipur (1852), Jhansi (1853), and Nagpur (1854)."
+    },
+    {
+      id: 113,
+      subtopic: "Mysore & Subsidiary Alliance",
+      q: "Unlike states annexed under the Doctrine of Lapse, on what grounds did Lord Dalhousie annex Awadh (ruled by Nawab Wajid Ali Shah) in 1856?",
+      options: [
+        "Absence of a natural male heir",
+        "Alleged misgovernance / maladministration",
+        "Refusal to sign a trade treaty",
+        "Defeat in the Fourth Anglo-Mysore War"
+      ],
+      ans: 1,
+      exp: "Awadh was annexed in February 1856 on charges of 'misgovernance/maladministration' (based on Outram's report), even though Nawab Wajid Ali Shah had accepted the Subsidiary Alliance in 1801 and had legal heirs."
+    },
+    {
+      id: 114,
+      subtopic: "Punjab & Anglo-Sikh Wars",
+      q: "Who served as the political and religious capitals respectively of Maharaja Ranjit Singh's Sikh Empire?",
+      options: [
+        "Lahore (political) and Amritsar (religious)",
+        "Amritsar (political) and Multan (religious)",
+        "Patiala (political) and Lahore (religious)",
+        "Rawalpindi (political) and Anandpur (religious)"
+      ],
+      ans: 0,
+      exp: "Maharaja Ranjit Singh captured Lahore in 1799 (making it his political capital) and Amritsar in 1802/1805 (making it his religious capital)."
+    },
+    {
+      id: 115,
+      subtopic: "Punjab & Anglo-Sikh Wars",
+      q: "Who negotiated and signed the Treaty of Amritsar (25 April 1809) on behalf of Governor-General Lord Minto I with Maharaja Ranjit Singh?",
+      options: ["Sir John Malcolm", "Charles T. Metcalfe", "Henry Lawrence", "Sir Hugh Gough"],
+      ans: 1,
+      exp: "Charles Theophilus Metcalfe signed the Treaty of Amritsar (1809) with Ranjit Singh during Lord Minto I's tenure, fixing the Sutlej River as the boundary."
+    },
+    {
+      id: 116,
+      subtopic: "Punjab & Anglo-Sikh Wars",
+      q: "During the Second Anglo-Sikh War (1848–1849), which decisive victory of Lord Gough on 21 February 1849 — famously nicknamed the 'Battle of Guns' — led directly to the annexation of Punjab?",
+      options: ["Battle of Aliwal", "Battle of Sobraon", "Battle of Chillianwala", "Battle of Gujrat"],
+      ans: 3,
+      exp: "After an indecisive bloody clash at Chillianwala (Jan 1849), British artillery decisively crushed Sikh forces at the Battle of Gujrat ('Battle of Guns', Feb 1849), leading Dalhousie to annex Punjab (March 1849)."
+    },
+    {
+      id: 117,
+      subtopic: "Punjab & Anglo-Sikh Wars",
+      q: "From whom did Maharaja Ranjit Singh obtain the Koh-i-Noor diamond in 1813, before the British took it from minor Maharaja Duleep Singh under the Treaty of Lahore (1849)?",
+      options: ["Zaman Shah", "Shah Shuja Durrani", "Dost Mohammad Khan", "Nadir Shah"],
+      ans: 1,
+      exp: "Deposed Afghan ruler Shah Shuja Durrani gifted the Koh-i-Noor to Ranjit Singh in 1813 in exchange for asylum and aid; after the Second Anglo-Sikh War (1849), it was surrendered to Queen Victoria."
+    },
+    {
+      id: 118,
+      subtopic: "Afghans, Burma, Nepal & Frontier",
+      q: "Which Governor-General was in office when the First Anglo-Nepalese War (1814–1816) ended with the Treaty of Sagauli (1816)?",
+      options: ["Lord Minto I", "Lord Hastings", "Lord Amherst", "Lord Ellenborough"],
+      ans: 1,
+      exp: "Under Lord Hastings (1813–1823), the Anglo-Nepalese War ended with the Treaty of Sagauli (ratified March 1816), whereby Nepal ceded Garhwal, Kumaon, and Terai areas and began Gurkha recruitment."
+    },
+    {
+      id: 119,
+      subtopic: "Afghans, Burma, Nepal & Frontier",
+      q: "The Treaty of Yandabo (February 1826), through which Burma ceded Assam, Manipur, Arakan, and Tenasserim to the British, ended which war?",
+      options: [
+        "First Anglo-Burmese War (1824–1826, under Lord Amherst)",
+        "Second Anglo-Burmese War (1852, under Lord Dalhousie)",
+        "Third Anglo-Burmese War (1885, under Lord Dufferin)",
+        "Anglo-Nepalese War (1814–1816)"
+      ],
+      ans: 0,
+      exp: "The Treaty of Yandabo (24 Feb 1826) ended the First Anglo-Burmese War (1824–26) during Lord Amherst's tenure, marking the entry of Assam and Manipur under British control."
+    },
+    {
+      id: 120,
+      subtopic: "Afghans, Burma, Nepal & Frontier",
+      q: "Under which Viceroy was Upper Burma finally annexed after the Third Anglo-Burmese War (1885), with Burmese King Thibaw exiled to Ratnagiri?",
+      options: ["Lord Lytton", "Lord Ripon", "Lord Dufferin", "Lord Curzon"],
+      ans: 2,
+      exp: "Lord Dufferin led the Third Anglo-Burmese War (1885), annexing Upper Burma into British India on 1 January 1886."
+    },
+    {
+      id: 121,
+      subtopic: "Afghans, Burma, Nepal & Frontier",
+      q: "Which British military commander annexed Sindh in 1843 during the Governor-Generalship of Lord Ellenborough?",
+      options: ["Sir Charles Napier", "Sir Hugh Gough", "Sir James Outram", "Sir Colin Campbell"],
+      ans: 0,
+      exp: "Sir Charles Napier defeated the Amirs of Sindh at the Battles of Miani and Dabo (1843), leading to Sindh's annexation under Lord Ellenborough."
+    },
+    {
+      id: 122,
+      subtopic: "Afghans, Burma, Nepal & Frontier",
+      q: "Under which Viceroy was the Younghusband Expedition sent to Tibet (1903–1904), culminating in the Treaty of Lhasa (1904)?",
+      options: ["Lord Lansdowne", "Lord Elgin II", "Lord Curzon", "Lord Minto II"],
+      ans: 2,
+      exp: "Lord Curzon dispatched Colonel Francis Younghusband's mission to Tibet (1903–1904) to counter perceived Russian influence, resulting in the Treaty of Lhasa (1904)."
+    },
+    {
+      id: 123,
+      subtopic: "Anglo-Maratha Wars",
+      q: "During the First Anglo-Maratha War, why did Warren Hastings' Calcutta Council sign the Treaty of Purandar (1776) with Nana Fadnavis?",
+      options: [
+        "To annex Pune permanently into Bengal",
+        "To annul the unauthorized Treaty of Surat (1775) made by the Bombay Council with Raghunathrao",
+        "To grant Subsidiary Alliance to Scindia",
+        "To rescue Peshwa Baji Rao II from Yashwantrao Holkar"
+      ],
+      ans: 1,
+      exp: "The Calcutta Supreme Council under Warren Hastings disapproved of Bombay's unauthorized Treaty of Surat (1775) with Raghunathrao and signed the Treaty of Purandar (1776) with the Maratha Barbhai regency (though Bombay later resumed war, leading to the 1779 Convention of Wadgaon and 1782 Treaty of Salbai)."
+    },
+    {
+      id: 124,
+      subtopic: "Anglo-Maratha Wars",
+      q: "In October 1802, defeat by which Maratha chief at the Battle of Poona (Hadapsar) forced Peshwa Baji Rao II to flee and sign the Treaty of Bassein with the British?",
+      options: ["Daulat Rao Scindia", "Yashwantrao Holkar", "Raghuji Bhonsle II", "Mahadji Scindia"],
+      ans: 1,
+      exp: "Yashwantrao Holkar (Indore) defeated the combined forces of Peshwa Baji Rao II and Daulat Rao Scindia at Poona (Oct 1802), driving Baji Rao II into British protection via the Treaty of Bassein (31 Dec 1802)."
+    },
+    {
+      id: 125,
+      subtopic: "Anglo-Maratha Wars",
+      q: "During the Second Anglo-Maratha War (1803–1805), Arthur Wellesley defeated combined Scindia–Bhonsle forces at which famous 1803 battles (while General Lake captured Delhi & Agra after Laswari)?",
+      options: [
+        "Battle of Assaye and Battle of Argaon",
+        "Battle of Khadki and Battle of Koregaon",
+        "Battle of Adyar and Battle of Wandiwash",
+        "Battle of Wadgaon and Battle of Panipat"
+      ],
+      ans: 0,
+      exp: "Arthur Wellesley (later Duke of Wellington) defeated the Marathas at Assaye (Sept 1803) and Argaon (Nov 1803) in the Deccan, while General Gerard Lake defeated Scindia's northern army at Laswari (Nov 1803)."
     }
   ]
 };
